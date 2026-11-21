@@ -1,0 +1,169 @@
+{
+    "student_row_index": 13698,
+    "actual_synthetic_label": 0,
+    "predicted_class": 0,
+    "predicted_success_probability": 0.4718557187030766,
+    "classification_threshold": 0.5,
+    "base_value_log_odds": 0.183493159344841,
+    "model_decision_score_log_odds": -0.11269624826772921,
+    "shap_reconstruction_error": 4.163336342344337e-17,
+    "model_feature_count": 20,
+    "encoded_feature_count": 63,
+    "original_student_features": {
+        "Graduation Year": 2025,
+        "CGPA": 8.55,
+        "10th Percentage": 68.92,
+        "12th Percentage": 63.99,
+        "Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)": 3,
+        "English Communication & Technical Explanation Confidence": 3,
+        "Quantitative Aptitude & Logical Reasoning Preparedness": 3,
+        "Department": "Civil",
+        "Primary Target Roles": "Core Engineering / Electronics",
+        "Active Backlogs": "2",
+        "Highest Contest Rating / Competitive Programming Level": "Beginner / Below 1400",
+        "Number of Hackathons or Coding Competitions Participated In": "1-2",
+        "Hackathon / Technical Competition Wins or Finalist Finishes": "0",
+        "GitHub Activity & Version Control Usage": "3 = 2-4 clean project repositories",
+        "Number of Completed Technical Projects on Resume": "3",
+        "Highest Complexity Level of Your Best Project": "Level 3: Full-stack app or ML pipeline solving a custom problem (local execution)",
+        "Number of Relevant Technical Certifications Completed": "3+",
+        "Prior Mini-Internship / Industrial Training / Research Internship": "Paid technical internship",
+        "Number of Mock Interviews Taken": "0",
+        "Position of Responsibility": "Member only"
+    },
+    "non_predictive_profile_fields": {
+        "Diploma Percentage": 0.0,
+        "Has Diploma": 0
+    },
+    "excluded_profile_features": [
+        "Diploma Percentage",
+        "Has Diploma"
+    ],
+    "positive_contributions": [
+        {
+            "feature": "Prior Mini-Internship / Industrial Training / Research Internship",
+            "contribution": 0.18720713402216202
+        },
+        {
+            "feature": "CGPA",
+            "contribution": 0.1791295537738841
+        },
+        {
+            "feature": "Highest Complexity Level of Your Best Project",
+            "contribution": 0.06924427778983411
+        },
+        {
+            "feature": "Number of Relevant Technical Certifications Completed",
+            "contribution": 0.05378323620277528
+        },
+        {
+            "feature": "Department",
+            "contribution": 0.032710859901535834
+        }
+    ],
+    "negative_contributions": [
+        {
+            "feature": "Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)",
+            "contribution": -0.16908618469195036
+        },
+        {
+            "feature": "Active Backlogs",
+            "contribution": -0.15731829375158274
+        },
+        {
+            "feature": "Quantitative Aptitude & Logical Reasoning Preparedness",
+            "contribution": -0.1528067795641806
+        },
+        {
+            "feature": "English Communication & Technical Explanation Confidence",
+            "contribution": -0.09697995064859583
+        },
+        {
+            "feature": "Number of Completed Technical Projects on Resume",
+            "contribution": -0.07744323394904959
+        }
+    ],
+    "all_original_feature_contributions": [
+        {
+            "feature": "Prior Mini-Internship / Industrial Training / Research Internship",
+            "contribution": 0.18720713402216202
+        },
+        {
+            "feature": "CGPA",
+            "contribution": 0.1791295537738841
+        },
+        {
+            "feature": "Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)",
+            "contribution": -0.16908618469195036
+        },
+        {
+            "feature": "Active Backlogs",
+            "contribution": -0.15731829375158274
+        },
+        {
+            "feature": "Quantitative Aptitude & Logical Reasoning Preparedness",
+            "contribution": -0.1528067795641806
+        },
+        {
+            "feature": "English Communication & Technical Explanation Confidence",
+            "contribution": -0.09697995064859583
+        },
+        {
+            "feature": "Number of Completed Technical Projects on Resume",
+            "contribution": -0.07744323394904959
+        },
+        {
+            "feature": "Number of Mock Interviews Taken",
+            "contribution": -0.07476126353625327
+        },
+        {
+            "feature": "Highest Complexity Level of Your Best Project",
+            "contribution": 0.06924427778983411
+        },
+        {
+            "feature": "Number of Relevant Technical Certifications Completed",
+            "contribution": 0.05378323620277528
+        },
+        {
+            "feature": "Highest Contest Rating / Competitive Programming Level",
+            "contribution": -0.04578727610353949
+        },
+        {
+            "feature": "Hackathon / Technical Competition Wins or Finalist Finishes",
+            "contribution": -0.042486101560943845
+        },
+        {
+            "feature": "Department",
+            "contribution": 0.032710859901535834
+        },
+        {
+            "feature": "Number of Hackathons or Coding Competitions Participated In",
+            "contribution": 0.01742940535762577
+        },
+        {
+            "feature": "GitHub Activity & Version Control Usage",
+            "contribution": -0.016779129627500368
+        },
+        {
+            "feature": "Position of Responsibility",
+            "contribution": -0.01370045334831791
+        },
+        {
+            "feature": "Primary Target Roles",
+            "contribution": 0.011705420473415894
+        },
+        {
+            "feature": "Graduation Year",
+            "contribution": 0.0023866472517349354
+        },
+        {
+            "feature": "12th Percentage",
+            "contribution": -0.0016857848253819794
+        },
+        {
+            "feature": "10th Percentage",
+            "contribution": -0.0009514907782421611
+        }
+    ],
+    "interpretation_note": "SHAP contributions explain this model's prediction. They do not establish causal effects. The target labels come from a synthetic dataset and do not establish real-world recruiter behavior. Diploma Percentage and Has Diploma are retained as profile information but are excluded from prediction and SHAP explanations."
+}

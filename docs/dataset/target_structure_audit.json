@@ -1,0 +1,19 @@
+{
+    "dataset_rows": 74999,
+    "target_column": "Internship_Success",
+    "target_values": [
+        0,
+        1
+    ],
+    "target_counts": {
+        "0": 35548,
+        "1": 39451
+    },
+    "failure_count": 35548,
+    "success_count": 39451,
+    "failure_percentage": 47.398,
+    "success_percentage": 52.602,
+    "missing_target_values": 0,
+    "duplicate_rows": 0,
+    "warning": "Synthetic labels. This audit does not establish real-world internship prediction validity."
+}

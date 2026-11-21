@@ -1,0 +1,74 @@
+{
+    "experiment": "Probability calibration and threshold analysis",
+    "dataset": "internship_success_dataset_v9_corrected.csv",
+    "dataset_rows": 74999,
+    "training_rows": 59999,
+    "testing_rows": 15000,
+    "base_model": "Logistic Regression C=1.0",
+    "calibration_method": "sigmoid",
+    "outer_cv_folds": 3,
+    "inner_calibration_cv_folds": 3,
+    "random_state": 42,
+    "oof_probability_metrics": {
+        "uncalibrated": {
+            "roc_auc": 0.7440640521185458,
+            "brier_score": 0.20466757012172643,
+            "log_loss": 0.5956093818815431
+        },
+        "sigmoid_calibrated": {
+            "roc_auc": 0.7440593180240122,
+            "brier_score": 0.20466565188250127,
+            "log_loss": 0.5956036267271769
+        }
+    },
+    "selected_thresholds_from_training": {
+        "default": 0.5,
+        "balanced_accuracy": 0.5300000000000001,
+        "f1": 0.37000000000000005
+    },
+    "heldout_probability_metrics": {
+        "uncalibrated": {
+            "roc_auc": 0.7403141828838513,
+            "brier_score": 0.20595191523648612,
+            "log_loss": 0.5983514612421313
+        },
+        "sigmoid_calibrated": {
+            "roc_auc": 0.7402721670508166,
+            "brier_score": 0.2059578391228184,
+            "log_loss": 0.5983658995613458
+        }
+    },
+    "heldout_threshold_metrics": [
+        {
+            "threshold": 0.5,
+            "accuracy": 0.6748666666666666,
+            "balanced_accuracy": 0.6742388752520148,
+            "precision_success": 0.6927209927082001,
+            "recall_success": 0.6863117870722434,
+            "macro_f1": 0.674142758148969,
+            "f1_success": 0.6895014961482142,
+            "threshold_selection": "default"
+        },
+        {
+            "threshold": 0.5300000000000001,
+            "accuracy": 0.674,
+            "balanced_accuracy": 0.6758135331269085,
+            "precision_success": 0.7108518414394153,
+            "recall_success": 0.640937896070976,
+            "macro_f1": 0.6739999768177761,
+            "f1_success": 0.6740869101572914,
+            "threshold_selection": "balanced_accuracy"
+        },
+        {
+            "threshold": 0.37000000000000005,
+            "accuracy": 0.65,
+            "balanced_accuracy": 0.6384629371152931,
+            "precision_success": 0.6207022677395757,
+            "recall_success": 0.8603295310519645,
+            "macro_f1": 0.6256448250062829,
+            "f1_success": 0.7211303516413471,
+            "threshold_selection": "f1"
+        }
+    ],
+    "caveat": "All labels are synthetic. Calibration and threshold performance measure agreement with the synthetic target, not real-world outcomes."
+}

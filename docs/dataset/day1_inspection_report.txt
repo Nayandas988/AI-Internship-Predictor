@@ -1,0 +1,85 @@
+AI INTERNSHIP PREDICTOR - DAY 1 INSPECTION
+============================================================
+Rows: 74999
+Columns: 25
+
+DATA TYPES
+Graduation Year                                                                                         int64
+Department                                                                                                str
+Primary Target Roles                                                                                      str
+CGPA                                                                                                  float64
+10th Percentage                                                                                       float64
+12th Percentage                                                                                       float64
+Diploma Percentage                                                                                        str
+Active Backlogs                                                                                           str
+Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)                                                     int64
+Highest Contest Rating / Competitive Programming Level                                                    str
+Number of Hackathons or Coding Competitions Participated In                                               str
+Hackathon / Technical Competition Wins or Finalist Finishes                                               str
+GitHub Activity & Version Control Usage                                                                   str
+Number of Completed Technical Projects on Resume                                                          str
+Highest Complexity Level of Your Best Project                                                             str
+Number of Relevant Technical Certifications Completed                                                     str
+Prior Mini-Internship / Industrial Training / Research Internship                                         str
+Number of Mock Interviews Taken                                                                           str
+English Communication & Technical Explanation Confidence                                                int64
+Quantitative Aptitude & Logical Reasoning Preparedness                                                  int64
+Position of Responsibility                                                                                str
+Did you secure a technical internship during your 3rd/4th year?                                           str
+If Yes, what was the Company Tier / Stipend Bracket?                                                      str
+Did your internship convert into a Full-Time Offer (PPO) or help you secure a Full-Time Placement?        str
+Looking back, which ONE factor helped (or hurt) you the most during internship interviews?                str
+
+MISSING VALUES
+                                                                                                    Blank_Count  NA_Sentinel_Count  Blank_Percentage
+Graduation Year                                                                                               0                  0               0.0
+Department                                                                                                    0                  0               0.0
+Primary Target Roles                                                                                          0                  0               0.0
+CGPA                                                                                                          0                  0               0.0
+10th Percentage                                                                                               0                  0               0.0
+12th Percentage                                                                                               0                  0               0.0
+Diploma Percentage                                                                                            0              63554               0.0
+Active Backlogs                                                                                               0                  0               0.0
+Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)                                                           0                  0               0.0
+Highest Contest Rating / Competitive Programming Level                                                        0                  0               0.0
+Number of Hackathons or Coding Competitions Participated In                                                   0                  0               0.0
+Hackathon / Technical Competition Wins or Finalist Finishes                                                   0                  0               0.0
+GitHub Activity & Version Control Usage                                                                       0                  0               0.0
+Number of Completed Technical Projects on Resume                                                              0                  0               0.0
+Highest Complexity Level of Your Best Project                                                                 0               2536               0.0
+Number of Relevant Technical Certifications Completed                                                         0                  0               0.0
+Prior Mini-Internship / Industrial Training / Research Internship                                             0                  0               0.0
+Number of Mock Interviews Taken                                                                               0                  0               0.0
+English Communication & Technical Explanation Confidence                                                      0                  0               0.0
+Quantitative Aptitude & Logical Reasoning Preparedness                                                        0                  0               0.0
+Position of Responsibility                                                                                    0                  0               0.0
+Did you secure a technical internship during your 3rd/4th year?                                               0                  0               0.0
+If Yes, what was the Company Tier / Stipend Bracket?                                                          0              35628               0.0
+Did your internship convert into a Full-Time Offer (PPO) or help you secure a Full-Time Placement?            0              35628               0.0
+Looking back, which ONE factor helped (or hurt) you the most during internship interviews?                    0                  0               0.0
+
+DUPLICATES
+0
+
+TARGET DISTRIBUTIONS
+
+Did you secure a technical internship during your 3rd/4th year?
+Did you secure a technical internship during your 3rd/4th year?
+No, did not secure an internship    35628
+Yes — On-Campus                     19759
+Yes — Off-Campus                    19612
+
+If Yes, what was the Company Tier / Stipend Bracket?
+If Yes, what was the Company Tier / Stipend Bracket?
+NA                                                                               35628
+Tier 2: Mid-size Tech / IT Services / Startup (Stipend ₹10,000–₹30,000/month)    17246
+Tier 1: Product-Based / MNC / High-Growth Startup (Stipend > ₹30,000/month)      13403
+Tier 3: Early Startup / Unpaid / Stipend < ₹10,000/month                          8722
+
+Did your internship convert into a Full-Time Offer (PPO) or help you secure a Full-Time Placement?
+Did your internship convert into a Full-Time Offer (PPO) or help you secure a Full-Time Placement?
+NA                                                              35628
+No full-time offer yet                                          13921
+Yes, received a PPO from the same company                       11315
+Did not get PPO, but converted another Full-Time offer later     8391
+Internship currently ongoing                                     5744

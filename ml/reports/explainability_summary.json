@@ -1,0 +1,43 @@
+{
+    "model": "LogisticRegression",
+    "dataset": "internship_success_dataset_v9_corrected.csv",
+    "test_rows": 15000,
+    "test_roc_auc": 0.7403353779731505,
+    "permutation_repeats": 5,
+    "dataset_predictor_count": 22,
+    "model_feature_count": 20,
+    "encoded_feature_count": 63,
+    "numeric_feature_count": 7,
+    "categorical_feature_count": 13,
+    "excluded_profile_features": [
+        "Diploma Percentage",
+        "Has Diploma"
+    ],
+    "model_features": [
+        "Graduation Year",
+        "CGPA",
+        "10th Percentage",
+        "12th Percentage",
+        "Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)",
+        "English Communication & Technical Explanation Confidence",
+        "Quantitative Aptitude & Logical Reasoning Preparedness",
+        "Department",
+        "Primary Target Roles",
+        "Active Backlogs",
+        "Highest Contest Rating / Competitive Programming Level",
+        "Number of Hackathons or Coding Competitions Participated In",
+        "Hackathon / Technical Competition Wins or Finalist Finishes",
+        "GitHub Activity & Version Control Usage",
+        "Number of Completed Technical Projects on Resume",
+        "Highest Complexity Level of Your Best Project",
+        "Number of Relevant Technical Certifications Completed",
+        "Prior Mini-Internship / Industrial Training / Research Internship",
+        "Number of Mock Interviews Taken",
+        "Position of Responsibility"
+    ],
+    "coefficient_feature_count": 63,
+    "permutation_feature_count": 20,
+    "interpretation_warning": "Coefficients and permutation importance describe model associations, not causal effects. Labels are synthetic. Encoded categorical coefficients are category-specific. Diploma fields are excluded from the predictive model.",
+    "coefficient_report": "C:\\Desktop\\College Group Pro\\AI-Internship-Predictor\\ml\\reports\\logistic_regression_coefficients.csv",
+    "permutation_report": "C:\\Desktop\\College Group Pro\\AI-Internship-Predictor\\ml\\reports\\permutation_feature_importance.csv"
+}

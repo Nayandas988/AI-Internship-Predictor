@@ -1,0 +1,86 @@
+DAY 7 — SYNTHETIC TARGET-GENERATION FORENSIC AUDIT
+=================================================================
+Dataset rows: 74,999
+Dataset columns: 25
+
+IMPORTANT LIMITATION
+The original synthetic-data generation script and exact label formulas
+are unavailable. This report identifies observable associations and
+consistency problems; it does not recover causal rules or prove real-world validity.
+
+TARGET DISTRIBUTIONS
+                                  Task                                                                       Outcome  Count  Percentage
+          Model A — Internship Outcome                                              No, did not secure an internship  35628      47.505
+          Model A — Internship Outcome                                                               Yes — On-Campus  19759      26.346
+          Model A — Internship Outcome                                                              Yes — Off-Campus  19612      26.150
+ Model B — Internship Opportunity Tier Tier 2: Mid-size Tech / IT Services / Startup (Stipend ₹10,000–₹30,000/month)  17246      43.804
+ Model B — Internship Opportunity Tier   Tier 1: Product-Based / MNC / High-Growth Startup (Stipend > ₹30,000/month)  13403      34.043
+ Model B — Internship Opportunity Tier                      Tier 3: Early Startup / Unpaid / Stipend < ₹10,000/month   8722      22.153
+Model C — Full-time Employment Outcome                                                        No full-time offer yet  13921      41.398
+Model C — Full-time Employment Outcome                                     Yes, received a PPO from the same company  11315      33.649
+Model C — Full-time Employment Outcome                  Did not get PPO, but converted another Full-Time offer later   8391      24.953
+
+TARGET / CONDITIONAL CONSISTENCY CHECKS
+                                           Check  Observed violations  Expected violations Status
+             No-internship rows with non-NA tier                    0                    0   PASS
+                    Internship rows with NA tier                    0                    0   PASS
+No-internship rows with non-NA full-time outcome                    0                    0   PASS
+       Internship rows with NA full-time outcome                    0                    0   PASS
+               No-internship rows marked ongoing                    0                    0   PASS
+        Zero-project rows with non-NA complexity                    0                    0   PASS
+        Positive-project rows with NA complexity                    0                    0   PASS
+
+TOP FEATURE ASSOCIATIONS (UNIVARIATE; NOT CAUSAL)
+
+Model A — Internship Outcome
+                        Task                                                     Feature  Rows  Unique feature groups  Cramers V  Mutual Information Status
+Model A — Internship Outcome                     GitHub Activity & Version Control Usage 74999                      4    0.08473             0.00727     OK
+Model A — Internship Outcome         Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs) 74999                      4    0.07716             0.00603     OK
+Model A — Internship Outcome    English Communication & Technical Explanation Confidence 74999                      5    0.07268             0.00535     OK
+Model A — Internship Outcome      Quantitative Aptitude & Logical Reasoning Preparedness 74999                      5    0.07024             0.00502     OK
+Model A — Internship Outcome            Number of Completed Technical Projects on Resume 74999                      5    0.06884             0.00480     OK
+Model A — Internship Outcome               Highest Complexity Level of Your Best Project 74999                      5    0.05026             0.00258     OK
+Model A — Internship Outcome                                             Active Backlogs 74999                      4    0.04826             0.00237     OK
+Model A — Internship Outcome                                                        CGPA 74999                      5    0.04683             0.00225     OK
+Model A — Internship Outcome Number of Hackathons or Coding Competitions Participated In 74999                      4    0.04609             0.00217     OK
+Model A — Internship Outcome                                  Position of Responsibility 74999                      3    0.04568             0.00212     OK
+
+Model B — Internship Opportunity Tier
+                                 Task                                                           Feature  Rows  Unique feature groups  Cramers V  Mutual Information Status
+Model B — Internship Opportunity Tier                           GitHub Activity & Version Control Usage 39371                      4    0.07352             0.00556     OK
+Model B — Internship Opportunity Tier          English Communication & Technical Explanation Confidence 39371                      5    0.06790             0.00471     OK
+Model B — Internship Opportunity Tier               Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs) 39371                      4    0.06559             0.00442     OK
+Model B — Internship Opportunity Tier            Quantitative Aptitude & Logical Reasoning Preparedness 39371                      5    0.06055             0.00377     OK
+Model B — Internship Opportunity Tier                  Number of Completed Technical Projects on Resume 39371                      5    0.05825             0.00350     OK
+Model B — Internship Opportunity Tier                                        Position of Responsibility 39371                      3    0.04466             0.00204     OK
+Model B — Internship Opportunity Tier                     Highest Complexity Level of Your Best Project 39371                      5    0.04006             0.00172     OK
+Model B — Internship Opportunity Tier       Number of Hackathons or Coding Competitions Participated In 39371                      4    0.03873             0.00159     OK
+Model B — Internship Opportunity Tier                                                   Active Backlogs 39371                      4    0.03577             0.00136     OK
+Model B — Internship Opportunity Tier Prior Mini-Internship / Industrial Training / Research Internship 39371                      3    0.03530             0.00127     OK
+
+Model C — Full-time Employment Outcome
+                                  Task                                                     Feature  Rows  Unique feature groups  Cramers V  Mutual Information Status
+Model C — Full-time Employment Outcome        If Yes, what was the Company Tier / Stipend Bracket? 33627                      3    0.17622             0.03220     OK
+Model C — Full-time Employment Outcome                     GitHub Activity & Version Control Usage 33627                      4    0.08285             0.00702     OK
+Model C — Full-time Employment Outcome    English Communication & Technical Explanation Confidence 33627                      5    0.07722             0.00608     OK
+Model C — Full-time Employment Outcome         Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs) 33627                      4    0.07697             0.00603     OK
+Model C — Full-time Employment Outcome      Quantitative Aptitude & Logical Reasoning Preparedness 33627                      5    0.06748             0.00472     OK
+Model C — Full-time Employment Outcome            Number of Completed Technical Projects on Resume 33627                      5    0.06355             0.00416     OK
+Model C — Full-time Employment Outcome                                  Position of Responsibility 33627                      3    0.05501             0.00309     OK
+Model C — Full-time Employment Outcome                                             Active Backlogs 33627                      4    0.04808             0.00240     OK
+Model C — Full-time Employment Outcome Number of Hackathons or Coding Competitions Participated In 33627                      4    0.04506             0.00214     OK
+Model C — Full-time Employment Outcome               Highest Complexity Level of Your Best Project 33627                      5    0.04252             0.00195     OK
+
+INTERPRETATION WARNINGS
+- Cramer's V and mutual information are univariate association measures.
+- They do not identify causal effects or interaction effects.
+- Associations may reflect the synthetic label-generation process.
+- A strong feature may be a proxy for a hidden generator rule.
+- Small groups and rare outcomes require cautious interpretation.
+- Model C is evaluated only among completed internships; ongoing internships are excluded.
+- Company tier is an allowed Model C predictor only if it is known at the prediction point.
+
+RECOMMENDED NEXT REVIEW
+Inspect the top associations and conditional tables for implausible jumps,
+near-deterministic rules, contradictory patterns, and suspiciously dominant predictors.
+Do not tune models based on this audit alone.

@@ -1,0 +1,64 @@
+encoded_feature,coefficient,odds_ratio,direction,absolute_coefficient
+Highest Complexity Level of Your Best Project_Level 4: Cloud-deployed production app / Real users / Published research paper or patent,0.5157430727052007,1.6748825990567013,Positive,0.5157430727052007
+Number of Completed Technical Projects on Resume_0,-0.48506643989577225,0.6156562912655984,Negative,0.48506643989577225
+Highest Complexity Level of Your Best Project_No completed project,-0.48506643989577225,0.6156562912655984,Negative,0.48506643989577225
+Number of Completed Technical Projects on Resume_4+,0.4370432469391632,1.5481230271910096,Positive,0.4370432469391632
+GitHub Activity & Version Control Usage_1 = No GitHub / Empty,-0.3291194698273493,0.7195570462556536,Negative,0.3291194698273493
+Active Backlogs_3 or more,-0.31766127317111703,0.7278492887455824,Negative,0.31766127317111703
+Highest Complexity Level of Your Best Project_Level 1: Basic CRUD / Static Website / Toy Dataset Notebook,-0.3024437620736065,0.7390100474829854,Negative,0.3024437620736065
+Prior Mini-Internship / Industrial Training / Research Internship_None,-0.2971305829617281,0.7429469898089953,Negative,0.2971305829617281
+GitHub Activity & Version Control Usage_4 = Regular commits + deployed apps / open-source contributions,0.2892045195419729,1.335364808801493,Positive,0.2892045195419729
+Number of Hackathons or Coding Competitions Participated In_0,-0.28857983174551466,0.7493269826786799,Negative,0.28857983174551466
+English Communication & Technical Explanation Confidence,0.2780799059217663,1.3205917160915988,Positive,0.2780799059217663
+Number of Hackathons or Coding Competitions Participated In_6+,0.25829472155975697,1.2947203443988908,Positive,0.25829472155975697
+Active Backlogs_0,0.2558856241215907,1.2916049910356884,Positive,0.2558856241215907
+Prior Mini-Internship / Industrial Training / Research Internship_Paid technical internship,0.22517935809988524,1.252547350559078,Positive,0.22517935809988524
+Highest Complexity Level of Your Best Project_Level 3: Full-stack app or ML pipeline solving a custom problem (local execution),0.22321777339646287,1.250092781045975,Positive,0.22321777339646287
+Number of Completed Technical Projects on Resume_1,-0.21398879406438526,0.8073574321673934,Negative,0.21398879406438526
+"Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)",0.2037863350939442,1.2260361645663684,Positive,0.2037863350939442
+Number of Completed Technical Projects on Resume_3,0.17956481908081057,1.1966964703187823,Positive,0.17956481908081057
+CGPA,0.15797228502917252,1.1711337363205427,Positive,0.15797228502917252
+Hackathon / Technical Competition Wins or Finalist Finishes_0,-0.15789936597531062,0.8539357126322231,Negative,0.15789936597531062
+GitHub Activity & Version Control Usage_2 = Uploaded college assignments only,-0.14714280450734823,0.8631707039473908,Negative,0.14714280450734823
+Highest Contest Rating / Competitive Programming Level_Advanced / 1600+,0.14537033484896103,1.1564677712916567,Positive,0.14537033484896103
+Highest Contest Rating / Competitive Programming Level_Never participated,-0.14207784104967033,0.8675537225650826,Negative,0.14207784104967033
+Quantitative Aptitude & Logical Reasoning Preparedness,0.1264231158460763,1.1347622025902466,Positive,0.1264231158460763
+Number of Mock Interviews Taken_6+,0.11852207533759067,1.1258317269431095,Positive,0.11852207533759067
+Number of Hackathons or Coding Competitions Participated In_1-2,-0.11248595525966118,0.8936098975393568,Negative,0.11248595525966118
+GitHub Activity & Version Control Usage_3 = 2-4 clean project repositories,0.10437126893006313,1.110012491572748,Positive,0.10437126893006313
+Number of Mock Interviews Taken_0,-0.1018396644625699,0.9031743510052884,Negative,0.1018396644625699
+Highest Contest Rating / Competitive Programming Level_Beginner / Below 1400,-0.09606420984843672,0.9084056856046393,Negative,0.09606420984843672
+Active Backlogs_2,-0.08644267644524826,0.9171881237614291,Negative,0.08644267644524826
+Number of Mock Interviews Taken_1-2,-0.07455516207076934,0.9281562736247847,Negative,0.07455516207076934
+Position of Responsibility_No,-0.06556488430804758,0.9365382781500468,Negative,0.06556488430804758
+Active Backlogs_1,0.0655318396321097,1.0677267327986593,Positive,0.0655318396321097
+Hackathon / Technical Competition Wins or Finalist Finishes_2 or more,0.06539057026053023,1.0675759063679267,Positive,0.06539057026053023
+Number of Relevant Technical Certifications Completed_0,-0.063138444522066,0.9388134911065672,Negative,0.063138444522066
+Number of Hackathons or Coding Competitions Participated In_3-5,0.060084579582761824,1.061926360035568,Positive,0.060084579582761824
+Primary Target Roles_Analyst / Consulting,-0.044917224049811064,0.9560766187083067,Negative,0.044917224049811064
+Primary Target Roles_Full-Stack / Web / App Dev,-0.04391812769034217,0.9570323087111359,Negative,0.04391812769034217
+Department_CSE-AIML/DS,-0.04189893437715925,0.958966694241319,Negative,0.04189893437715925
+Department_ME,-0.03664922454720756,0.9640142285757114,Negative,0.03664922454720756
+Number of Relevant Technical Certifications Completed_3+,0.036079469227230765,1.0367382320034617,Positive,0.036079469227230765
+Position of Responsibility_Member only,-0.03493846660435858,0.9656648350657803,Negative,0.03493846660435858
+Highest Complexity Level of Your Best Project_Level 2: Cloned guided tutorial project,-0.034137129994949805,0.9664389677795541,Negative,0.034137129994949805
+Primary Target Roles_Cloud / DevOps / CyberSecurity,0.03300684782502803,1.0335576168387888,Positive,0.03300684782502803
+Number of Relevant Technical Certifications Completed_1,-0.032041106110177096,0.9684667713591649,Negative,0.032041106110177096
+Number of Mock Interviews Taken_3-5,-0.02481373466690817,0.9754915953740936,Negative,0.02481373466690817
+Number of Relevant Technical Certifications Completed_2,-0.02358640445764805,0.9766895806893784,Negative,0.02358640445764805
+Primary Target Roles_Software Development (SDE),-0.02296673390275594,0.9772949940228368,Negative,0.02296673390275594
+Department_Civil,0.022272599510808185,1.022522485611183,Positive,0.022272599510808185
+Department_ECE,-0.018323632687634192,0.9818432243730091,Negative,0.018323632687634192
+Position of Responsibility_Core Coordinator / Team Lead,0.017816865049746337,1.017976532236504,Positive,0.017816865049746337
+Prior Mini-Internship / Industrial Training / Research Internship_Unpaid / Training-based internship,-0.010735261000813987,0.9893221562667693,Negative,0.010735261000813987
+Highest Contest Rating / Competitive Programming Level_Intermediate / 1400-1600,0.010085230186492673,1.0101362575169752,Positive,0.010085230186492673
+Hackathon / Technical Competition Wins or Finalist Finishes_1,0.009822309852128692,1.0098707070652322,Positive,0.009822309852128692
+Graduation Year,0.008273300750126694,1.0083076190794449,Positive,0.008273300750126694
+Department_EE,-0.007337724522801849,0.9926891308518583,Negative,0.007337724522801849
+Primary Target Roles_Core Engineering / Electronics,-0.004539099942755139,0.9954711862022249,Negative,0.004539099942755139
+Department_IT,-0.0025153170866612463,0.9974878436727026,Negative,0.0025153170866612463
+12th Percentage,0.001894354211072145,1.0018961496335537,Positive,0.001894354211072145
+Department_CSE,0.001765747848000299,1.0017673076986975,Positive,0.001765747848000299
+10th Percentage,0.001066903101886523,1.0010674724454611,Positive,0.001066903101886523
+Primary Target Roles_Data Science / AI-ML,0.0006478518979814022,1.000648061799348,Positive,0.0006478518979814022
+Number of Completed Technical Projects on Resume_2,-0.0002393179224844448,0.9997607107117653,Negative,0.0002393179224844448

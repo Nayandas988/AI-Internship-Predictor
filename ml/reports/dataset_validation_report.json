@@ -1,0 +1,90 @@
+{
+    "dataset": "C:\\Desktop\\College Group Pro\\AI-Internship-Predictor\\ml\\data\\raw\\internship_success_dataset_v9_corrected.csv",
+    "sha256": "082500b03de951299b4892d54877944f4d348b5766c1670d987678732201b986",
+    "rows": 74999,
+    "columns": 23,
+    "target_column": "Internship_Success",
+    "target_distribution": {
+        "1": 39451,
+        "0": 35548
+    },
+    "checks": [
+        {
+            "check": "Dataset file exists",
+            "status": "PASS",
+            "details": "C:\\Desktop\\College Group Pro\\AI-Internship-Predictor\\ml\\data\\raw\\internship_success_dataset_v9_corrected.csv"
+        },
+        {
+            "check": "Dataset loading",
+            "status": "PASS",
+            "details": "Loaded 74999 rows and 23 columns"
+        },
+        {
+            "check": "Exact column schema",
+            "status": "PASS",
+            "details": "{'expected_columns': 23, 'actual_columns': 23, 'missing_columns': [], 'unexpected_columns': []}"
+        },
+        {
+            "check": "Dataset row count",
+            "status": "PASS",
+            "details": "Expected 74999, found 74999"
+        },
+        {
+            "check": "Blank values",
+            "status": "PASS",
+            "details": "No blank values found"
+        },
+        {
+            "check": "Duplicate rows",
+            "status": "PASS",
+            "details": "Found 0 duplicate rows"
+        },
+        {
+            "check": "Target values",
+            "status": "PASS",
+            "details": "{'allowed_values': [0, 1], 'actual_counts': {'1': 39451, '0': 35548}}"
+        },
+        {
+            "check": "Target missing values",
+            "status": "PASS",
+            "details": "0"
+        },
+        {
+            "check": "Range validation: CGPA",
+            "status": "PASS",
+            "details": "{'minimum': 5.0, 'maximum': 10.0, 'invalid_values': 0, 'out_of_range': 0}"
+        },
+        {
+            "check": "Range validation: 10th Percentage",
+            "status": "PASS",
+            "details": "{'minimum': 40.0, 'maximum': 100.0, 'invalid_values': 0, 'out_of_range': 0}"
+        },
+        {
+            "check": "Range validation: 12th Percentage",
+            "status": "PASS",
+            "details": "{'minimum': 34.79, 'maximum': 100.0, 'invalid_values': 0, 'out_of_range': 0}"
+        },
+        {
+            "check": "Range validation: Diploma Percentage",
+            "status": "PASS",
+            "details": "{'minimum': 0.0, 'maximum': 100.0, 'invalid_values': 0, 'out_of_range': 0}"
+        },
+        {
+            "check": "Has Diploma binary values",
+            "status": "PASS",
+            "details": "[0, 1]"
+        },
+        {
+            "check": "Diploma consistency",
+            "status": "PASS",
+            "details": "0 inconsistent rows"
+        },
+        {
+            "check": "Prior internship categories",
+            "status": "PASS",
+            "details": "{'valid_categories': ['None', 'Paid technical internship', 'Unpaid / Training-based internship'], 'unexpected_categories': []}"
+        }
+    ],
+    "errors": [],
+    "overall_status": "PASSED"
+}

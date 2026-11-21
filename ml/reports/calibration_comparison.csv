@@ -1,0 +1,3 @@
+model,roc_auc,brier_score,log_loss
+Uncalibrated Logistic Regression,0.7440640521185458,0.20466757012172643,0.5956093818815431
+Sigmoid Calibrated Logistic Regression,0.7440593180240122,0.20466565188250127,0.5956036267271769

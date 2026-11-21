@@ -1,0 +1,46 @@
+{
+  "version": "v9",
+  "source": "unchanged v4 clean dataset",
+  "rows": 74999,
+  "predictors": 22,
+  "seed": 20261112,
+  "certification_fix": "3+ -> count 3 -> normalized 0.75; no coercion to zero",
+  "same_v6_weights_retained": true,
+  "target_prevalence_calibrated_to_v4": 0.5249536660488806,
+  "cv": "3-fold stratified CV on 6,000-row sample from training partition; LR C=0.1,1,10",
+  "final_fit": "selected Logistic Regression fit on full training partition; test split untouched",
+  "test_split": "20% stratified, random_state=42",
+  "metrics": {
+    "selected_model": "LogisticRegression_C=0.1",
+    "threshold": 0.5,
+    "training_fit_rows": 59999,
+    "test_rows": 15000,
+    "accuracy": 0.675,
+    "balanced_accuracy": 0.6743864743600028,
+    "macro_f1": 0.6742845711271652,
+    "roc_auc": 0.7403047172888824,
+    "precision_success": 0.6929476513503136,
+    "recall_success": 0.6861850443599493,
+    "brier_score": 0.20595334381244595,
+    "log_loss": 0.5983538890472628,
+    "confusion_matrix_labels_0_1": [
+      [
+        4711,
+        2399
+      ],
+      [
+        2476,
+        5414
+      ]
+    ],
+    "synthetic_success_prevalence": 0.5260203469379592,
+    "source_v4_success_prevalence": 0.5249536660488806,
+    "caveat": "Synthetic labels; metrics measure learnability of simulation, not real internship outcomes."
+  },
+  "limitations": [
+    "Synthetic labels only; no real-world validity.",
+    "Weights are assumptions, not employer-estimated effects.",
+    "Department, role and graduation year are not direct terms in the label formula.",
+    "Subgroup statistics are descriptive and should not be treated as fairness certification."
+  ]
+}

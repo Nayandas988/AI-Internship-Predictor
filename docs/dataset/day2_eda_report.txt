@@ -1,0 +1,159 @@
+WEEK 1 - DAY 2 EDA REPORT
+============================================================
+Rows: 74999
+Columns: 26
+
+NUMERICAL SUMMARY
+           CGPA  10th Percentage  12th Percentage  Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)  English Communication & Technical Explanation Confidence  Quantitative Aptitude & Logical Reasoning Preparedness
+count  74999.00         74999.00         74999.00                                             74999.00                                                  74999.00                                                74999.00
+mean       7.48            77.29            74.22                                                 3.42                                                      3.57                                                    3.89
+std        0.94             9.44            11.16                                                 0.59                                                      1.43                                                    0.76
+min        5.00            40.00            34.79                                                 2.00                                                      1.00                                                    1.00
+25%        6.85            70.86            66.67                                                 3.00                                                      2.00                                                    3.00
+50%        7.48            77.25            74.15                                                 3.00                                                      4.00                                                    4.00
+75%        8.12            83.68            81.80                                                 4.00                                                      5.00                                                    4.00
+max       10.00           100.00           100.00                                                 5.00                                                      5.00                                                    5.00
+
+CATEGORICAL DISTRIBUTIONS
+
+Department
+Department
+ME             12659
+ECE            12501
+Civil          12462
+CSE            12450
+IT             12399
+EE              8346
+CSE-AIML/DS     4182
+
+Primary Target Roles
+Primary Target Roles
+Software Development (SDE)        15574
+Core Engineering / Electronics    13907
+Analyst / Consulting              13690
+Data Science / AI-ML              11084
+Full-Stack / Web / App Dev        11035
+Cloud / DevOps / CyberSecurity     9709
+
+Active Backlogs
+Active Backlogs
+0            32345
+1            22753
+2            12988
+3 or more     6913
+
+Highest Contest Rating / Competitive Programming Level
+Highest Contest Rating / Competitive Programming Level
+Beginner / Below 1400       54443
+Intermediate / 1400–1600    10324
+Advanced / 1600+             8412
+Never participated           1820
+
+Number of Hackathons or Coding Competitions Participated In
+Number of Hackathons or Coding Competitions Participated In
+1–2    35983
+0      22440
+3–5    14868
+6+      1708
+
+Hackathon / Technical Competition Wins or Finalist Finishes
+Hackathon / Technical Competition Wins or Finalist Finishes
+0            62769
+1            11824
+2 or more      406
+
+GitHub Activity & Version Control Usage
+GitHub Activity & Version Control Usage
+3 = 2–4 clean project repositories                                 46901
+4 = Regular commits + deployed apps / open-source contributions    21365
+2 = Uploaded college assignments only                               5246
+1 = No GitHub / Empty                                               1487
+
+Number of Completed Technical Projects on Resume
+Number of Completed Technical Projects on Resume
+4+    39341
+3     12921
+2     12120
+1      8081
+0      2536
+
+Number of Relevant Technical Certifications Completed
+Number of Relevant Technical Certifications Completed
+3+    20574
+1     20120
+2     18932
+0     15373
+
+Prior Mini-Internship / Industrial Training / Research Internship
+Prior Mini-Internship / Industrial Training / Research Internship
+Unpaid / Training-based internship    38682
+Paid technical internship             23764
+None                                  12553
+
+Number of Mock Interviews Taken
+Number of Mock Interviews Taken
+3–5    27107
+1–2    24515
+6+     11860
+0      11517
+
+Position of Responsibility
+Position of Responsibility
+Core Coordinator / Team Lead    34800
+Member only                     25329
+No                              14870
+
+INTERNSHIP OUTCOME DISTRIBUTION
+Did you secure a technical internship during your 3rd/4th year?
+No, did not secure an internship    35628
+Yes — On-Campus                     19759
+Yes — Off-Campus                    19612
+
+COMPANY TIER DISTRIBUTION
+If Yes, what was the Company Tier / Stipend Bracket?
+Tier 2: Mid-size Tech / IT Services / Startup (Stipend ₹10,000–₹30,000/month)    17246
+Tier 1: Product-Based / MNC / High-Growth Startup (Stipend > ₹30,000/month)      13403
+Tier 3: Early Startup / Unpaid / Stipend < ₹10,000/month                          8722
+
+CGPA VS INTERNSHIP OUTCOME
+Did you secure a technical internship during your 3rd/4th year?  No, did not secure an internship  Yes — Off-Campus  Yes — On-Campus
+CGPA_Band
+Below 6                                                                                     55.36             25.12            19.51
+6-7                                                                                         50.01             25.94            24.04
+7-8                                                                                         46.92             26.72            26.36
+8-9                                                                                         45.01             25.84            29.15
+9-10                                                                                        42.65             25.30            32.05
+
+PROJECTS VS INTERNSHIP OUTCOME
+Did you secure a technical internship during your 3rd/4th year?  No, did not secure an internship  Yes — Off-Campus  Yes — On-Campus
+Number of Completed Technical Projects on Resume
+0                                                                                           54.57             22.56            22.87
+1                                                                                           54.15             22.13            23.72
+2                                                                                           53.05             23.05            23.89
+3                                                                                           50.51             24.63            24.85
+4+                                                                                          42.99             28.66            28.35
+
+PRIOR INTERNSHIP VS OUTCOME
+Did you secure a technical internship during your 3rd/4th year?    No, did not secure an internship  Yes — Off-Campus  Yes — On-Campus
+Prior Mini-Internship / Industrial Training / Research Internship
+None                                                                                          53.07             22.97            23.96
+Paid technical internship                                                                     45.49             27.19            27.31
+Unpaid / Training-based internship                                                            46.93             26.54            26.52
+
+NUMERICAL CORRELATION
+                                                          CGPA  10th Percentage  12th Percentage  Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)  English Communication & Technical Explanation Confidence  Quantitative Aptitude & Logical Reasoning Preparedness
+CGPA                                                      1.00             0.08             0.10                                                 0.28                                                      0.01                                                    0.03
+10th Percentage                                           0.08             1.00             0.03                                                -0.01                                                     -0.05                                                   -0.05
+12th Percentage                                           0.10             0.03             1.00                                                 0.01                                                     -0.04                                                   -0.03
+Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)       0.28            -0.01             0.01                                                 1.00                                                      0.21                                                    0.38
+English Communication & Technical Explanation Confidence  0.01            -0.05            -0.04                                                 0.21                                                      1.00                                                    0.32
+Quantitative Aptitude & Logical Reasoning Preparedness    0.03            -0.05            -0.03                                                 0.38                                                      0.32                                                    1.00
+
+COMPANY TIER VS CGPA
+If Yes, what was the Company Tier / Stipend Bracket?  Tier 1: Product-Based / MNC / High-Growth Startup (Stipend > ₹30,000/month)  Tier 2: Mid-size Tech / IT Services / Startup (Stipend ₹10,000–₹30,000/month)  Tier 3: Early Startup / Unpaid / Stipend < ₹10,000/month
+CGPA
+Below 6                                                                                                                     28.98                                                                          44.57                                                     26.45
+6-7                                                                                                                         32.37                                                                          43.64                                                     23.99
+7-8                                                                                                                         34.38                                                                          43.60                                                     22.02
+8-9                                                                                                                         35.98                                                                          43.74                                                     20.28
+9-10                                                                                                                        34.65                                                                          45.44                                                     19.91

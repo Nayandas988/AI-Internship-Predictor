@@ -4,7 +4,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from typing import Literal
 
-# from pydantic import SecretStr, field_validator, Field
 from pydantic import SecretStr, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -16,23 +15,25 @@ class Settings(BaseSettings):
     # Frontend origins allowed to access the API.
     CORS_ORIGINS: list[str] = ["http://localhost:5173"]
 
-    # APP_ENV: Literal["development", "production"] = "development"
+    # Application environment.
     APP_ENV: Literal["development", "production"] = "production"
 
-    # PostgreSQL configuration
+    # PostgreSQL configuration.
     POSTGRES_DB: str
     POSTGRES_USER: str
     POSTGRES_PASSWORD: SecretStr
     POSTGRES_HOST: str = "127.0.0.1"
     POSTGRES_PORT: int = Field(default=5433, ge=1, le=65535)
 
-    # Redis configuration
+    # Local PostgreSQL uses disable; Neon production uses require.
+    POSTGRES_SSLMODE: Literal["disable", "require"] = "disable"
+
+    # Redis configuration.
     REDIS_URL: str = "redis://127.0.0.1:6379/0"
 
-    # Authentication configuration
+    # Authentication configuration.
     JWT_SECRET_KEY: SecretStr
     JWT_ALGORITHM: Literal["HS256"] = "HS256"
-    # ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30, gt=0)
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=1440, gt=0)
 
     model_config = SettingsConfigDict(
@@ -67,11 +68,17 @@ class Settings(BaseSettings):
             host=self.POSTGRES_HOST,
             port=self.POSTGRES_PORT,
             database=self.POSTGRES_DB,
+            query={
+                "sslmode": self.POSTGRES_SSLMODE,
+            },
         )
 
     @field_validator("CORS_ORIGINS")
     @classmethod
-    def validate_cors_origins(cls, origins: list[str]) -> list[str]:
+    def validate_cors_origins(
+        cls,
+        origins: list[str],
+    ) -> list[str]:
         if not origins:
             raise ValueError("At least one CORS origin must be configured.")
 
@@ -95,6 +102,7 @@ class Settings(BaseSettings):
             validated_origins.append(origin)
 
         return validated_origins
+
 
 @lru_cache
 def get_settings() -> Settings:

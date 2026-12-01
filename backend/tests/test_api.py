@@ -23,6 +23,8 @@ from sqlalchemy import select
 
 import sys
 
+from ml.preprocessing import EXPECTED_FEATURES
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = PROJECT_ROOT / "backend"
 
@@ -83,20 +85,40 @@ def authenticated_client(client):
     return client
 
 
+# @pytest.fixture(scope="module")
+# def valid_student():
+
+#     df = pd.read_csv(
+#         DATA_PATH,
+#         keep_default_na=False
+#     )
+
+#     # Convert the first real dataset row into JSON-safe values.
+#     student = json.loads(
+#         df.iloc[0].drop(labels=[TARGET]).to_json()
+#     )
+
+#     assert len(student) == 22
+
+#     return student
+
+
 @pytest.fixture(scope="module")
 def valid_student():
 
     df = pd.read_csv(
         DATA_PATH,
-        keep_default_na=False
+        keep_default_na=False,
     )
 
-    # Convert the first real dataset row into JSON-safe values.
+    # Select only the canonical 18 model features
+    # in the exact order expected by the ML pipeline.
     student = json.loads(
-        df.iloc[0].drop(labels=[TARGET]).to_json()
+        df.loc[0, EXPECTED_FEATURES].to_json()
     )
 
-    assert len(student) == 22
+    assert len(student) == 18
+    assert list(student.keys()) == EXPECTED_FEATURES
 
     return student
 
@@ -151,9 +173,10 @@ def test_model_status_endpoint(client):
 
     assert data["status"] == "ready"
     assert data["model_loaded"] is True
-    assert data["model_name"] == "Logistic Regression"
-    # assert data["feature_count"] == 22
-    assert data["feature_count"] == 20
+    assert data["model_name"] == "LogisticRegression"
+    assert data["feature_count"] == 18
+    assert data["numeric_feature_count"] == 6
+    assert data["categorical_feature_count"] == 12
     assert data["threshold"] == 0.50
 
     # SHAP initialization may depend on earlier test execution.
@@ -190,7 +213,8 @@ def test_prediction_without_explanation(
         - 1.0
     ) < 1e-7
 
-    assert data["model_name"] == "Logistic Regression"
+    # assert data["model_name"] == "Logistic Regression"
+    assert data["model_name"] == "LogisticRegression"
     assert data["explanation"] is None
 
 
@@ -222,12 +246,13 @@ def test_prediction_with_shap(
 
     assert explanation is not None
 
-    assert explanation["method"] == "SHAP LinearExplainer"
-    assert explanation["output_space"] == "log_odds"
+    assert explanation["method"] == "Permutation SHAP"
+    assert explanation["output_space"] == "probability"
+    assert explanation["explained_output"] == "P(Internship_Success=1)"
 
     assert len(
         explanation["all_feature_contributions"]
-    ) == 20
+    ) == 18
 
     assert explanation["reconstruction_error"] < 1e-5
 

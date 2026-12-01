@@ -9,6 +9,8 @@ from fastapi.testclient import TestClient
 from uuid import uuid4
 from sqlalchemy import delete, select
 
+from ml.preprocessing import EXPECTED_FEATURES
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = PROJECT_ROOT / "backend"
 
@@ -24,15 +26,22 @@ DATA_PATH = (
     / "ml/data/raw/internship_success_dataset_v9_corrected.csv"
 )
 
-TARGET = "Internship_Success"
+# TARGET = "Internship_Success"
 
 def test_database_backed_retrieval_apis():
     # Prepare a valid profile from the v9 dataset.
     df = pd.read_csv(DATA_PATH, keep_default_na=False)
 
+    # student_data = json.loads(
+    #     df.iloc[0].drop(labels=[TARGET]).to_json()
+    # )
+
     student_data = json.loads(
-        df.iloc[0].drop(labels=[TARGET]).to_json()
+    df.loc[0, EXPECTED_FEATURES].to_json()
     )
+
+    assert len(student_data) == 18
+    assert list(student_data.keys()) == EXPECTED_FEATURES
 
     created_student_ids = []
     created_prediction_ids = []
@@ -201,7 +210,14 @@ def test_database_backed_retrieval_apis():
 
             assert profile["id"] == student_id
             assert profile["cgpa"] == student_data["CGPA"]
-            assert profile["department"] == student_data["Department"]
+            # assert profile["department"] == student_data["Department"]
+
+            # Legacy profile fields are not submitted through the current API.
+            assert profile["department"] is None
+            assert profile["graduation_year"] is None
+            assert profile["diploma_percentage"] is None
+            assert profile["has_diploma"] is None
+
             assert "created_at" in profile
 
             # --------------------------------------------------
@@ -218,12 +234,38 @@ def test_database_backed_retrieval_apis():
             assert prediction["prediction_id"] == prediction_id
             assert prediction["student_id"] == student_id
             assert prediction["predicted_class"] in (0, 1)
-            assert prediction["model_name"] == "Logistic Regression"
+            # assert prediction["model_name"] == "Logistic Regression"
+            assert prediction["model_name"] == "LogisticRegression"
+
+            # assert prediction["explanation"] is not None
+            # assert (
+            #     prediction["explanation"]["method"]
+            #     == "SHAP LinearExplainer"
+            # )
 
             assert prediction["explanation"] is not None
+
             assert (
                 prediction["explanation"]["method"]
-                == "SHAP LinearExplainer"
+                == "Permutation SHAP"
+            )
+
+            assert (
+                prediction["explanation"]["output_space"]
+                == "probability"
+            )
+
+            assert (
+                prediction["explanation"]["explained_output"]
+                == "P(Internship_Success=1)"
+            )
+
+            assert len(
+                prediction["explanation"]["all_feature_contributions"]
+            ) == 18
+
+            assert (
+                prediction["explanation"]["reconstruction_error"] < 1e-5
             )
 
             # --------------------------------------------------

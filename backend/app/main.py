@@ -357,18 +357,15 @@ def predict(
             detail="Prediction service is currently unavailable.",
         ) from exc
 
-    # 2. Prepare the profile values for database persistence.
+    
+    # 2. Prepare the 18 profile values for database persistence.
     profile = request.student.model_dump()
 
     field_mapping = {
-        "graduation_year": "graduation_year",
-        "department": "department",
         "primary_target_roles": "primary_target_roles",
         "cgpa": "cgpa",
         "tenth_percentage": "tenth_percentage",
         "twelfth_percentage": "twelfth_percentage",
-        "diploma_percentage": "diploma_percentage",
-        "has_diploma": "has_diploma",
         "active_backlogs": "active_backlogs",
         "core_cs_fundamentals": "core_cs_fundamentals_knowledge",
         "contest_rating": "highest_contest_rating",
@@ -389,6 +386,7 @@ def predict(
         db_field: profile[api_field]
         for api_field, db_field in field_mapping.items()
     }
+
 
     # 3. Find or create this user's student profile.
     try:

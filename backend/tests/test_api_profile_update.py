@@ -7,6 +7,8 @@ from sqlalchemy import select
 import pandas as pd
 from fastapi.testclient import TestClient
 
+from ml.preprocessing import EXPECTED_FEATURES
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = PROJECT_ROOT / "backend"
 
@@ -30,9 +32,16 @@ def test_student_profile_update_preserves_prediction_history():
     # Prepare a valid profile from the v9 dataset.
     df = pd.read_csv(DATA_PATH, keep_default_na=False)
 
+    # student_data = json.loads(
+    #     df.iloc[0].drop(labels=[TARGET]).to_json()
+    # )
+
     student_data = json.loads(
-        df.iloc[0].drop(labels=[TARGET]).to_json()
+    df.loc[0, EXPECTED_FEATURES].to_json()
     )
+
+    assert len(student_data) == 18
+    assert list(student_data.keys()) == EXPECTED_FEATURES
 
     student_id = None
     prediction_id = None
@@ -127,8 +136,17 @@ def test_student_profile_update_preserves_prediction_history():
                 saved_student = db.get(Student, student_id)
 
                 assert saved_student is not None
+                # assert saved_student.cgpa == new_cgpa
+                # assert saved_student.user.email == test_email
+
                 assert saved_student.cgpa == new_cgpa
                 assert saved_student.user.email == test_email
+
+                # Legacy fields are not submitted through the current API.
+                assert saved_student.graduation_year is None
+                assert saved_student.department is None
+                assert saved_student.diploma_percentage is None
+                assert saved_student.has_diploma is None
 
             # 5. Verify the old prediction was not modified.
             response = client.get(
@@ -144,7 +162,7 @@ def test_student_profile_update_preserves_prediction_history():
             for field, original_value in original_prediction.items():
                 assert saved_prediction[field] == original_value
 
-            # 6. Verify invalid diploma combinations are rejected.
+            # 6. Verify removed legacy fields are rejected.
             invalid_profile = updated_profile.copy()
 
             invalid_profile["Has Diploma"] = 0
@@ -157,14 +175,15 @@ def test_student_profile_update_preserves_prediction_history():
 
             assert response.status_code == 422
 
-            # The failed update must not change the saved profile.
+            # Rejected update must not modify the saved profile.
             with SessionLocal() as db:
                 saved_student = db.get(Student, student_id)
 
                 assert saved_student.cgpa == new_cgpa
-                assert saved_student.diploma_percentage == float(
-                    updated_profile["Diploma Percentage"]
-                )
+                assert saved_student.graduation_year is None
+                assert saved_student.department is None
+                assert saved_student.diploma_percentage is None
+                assert saved_student.has_diploma is None
 
             # 7. Verify updating a nonexistent student returns 404.
             response = client.put(

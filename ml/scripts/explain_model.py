@@ -10,10 +10,10 @@ The held-out test set is used for descriptive explainability only.
 It must not be used to tune or select the model.
 
 The dataset retains 22 predictor fields, but the model uses
-only the 20 features defined in ml/preprocessing.py.
+only the 18 features defined in ml/preprocessing.py.
 
-Diploma Percentage and Has Diploma are excluded from
-model training, prediction and explainability.
+Graduation Year, Department, Diploma Percentage and Has Diploma
+are excluded from model training, prediction and explainability.
 """
 
 from pathlib import Path
@@ -66,6 +66,8 @@ REPORT_DIR = PROJECT_ROOT / "ml" / "reports"
 TARGET = TARGET_COLUMN
 
 EXCLUDED_PROFILE_FEATURES = [
+    "Graduation Year",
+    "Department",
     "Diploma Percentage",
     "Has Diploma",
 ]
@@ -80,11 +82,11 @@ PERMUTATION_REPEATS = 5
 # --------------------------------------------------
 
 def validate_feature_configuration():
-    """Validate the shared 20-feature configuration."""
+    """Validate the shared 18-feature configuration."""
 
-    if len(EXPECTED_FEATURES) != 20:
+    if len(EXPECTED_FEATURES) != 18:
         raise ValueError(
-            f"Expected 20 model features, found {len(EXPECTED_FEATURES)}."
+            f"Expected 18 model features, found {len(EXPECTED_FEATURES)}."
         )
 
     if EXPECTED_FEATURES != NUMERIC_FEATURES + CATEGORICAL_FEATURES:
@@ -95,12 +97,12 @@ def validate_feature_configuration():
 
     if set(EXPECTED_FEATURES) & set(EXCLUDED_PROFILE_FEATURES):
         raise ValueError(
-            "An excluded diploma field appears in model features."
+            "An excluded profile field appears in model features."
         )
 
 
 def validate_model_schema(model):
-    """Verify that the saved model expects exactly 20 features."""
+    """Verify that the saved model expects exactly 18 features."""
 
     if not hasattr(model, "named_steps"):
         raise TypeError(
@@ -128,14 +130,9 @@ def validate_model_schema(model):
     if saved_features != EXPECTED_FEATURES:
         raise ValueError(
             "Saved model feature schema does not match "
-            "the current 20-feature configuration.\n"
+            "the current 18-feature configuration.\n"
             f"Saved: {saved_features}\n"
             f"Expected: {EXPECTED_FEATURES}"
-        )
-
-    if not hasattr(classifier, "coef_"):
-        raise TypeError(
-            "Coefficient analysis requires a fitted linear classifier."
         )
 
     if not hasattr(classifier, "classes_"):
@@ -152,7 +149,6 @@ def validate_model_schema(model):
         )
 
     return preprocessor, classifier
-
 
 # --------------------------------------------------
 # 3. MAIN
@@ -200,7 +196,7 @@ def main():
             f"Unexpected: {sorted(set(df.columns) - expected_dataset_columns)}"
         )
 
-    # Select exactly the 20 model features.
+    # Select exactly the 18 model features.
     X = df.loc[:, EXPECTED_FEATURES].copy()
 
     y = pd.to_numeric(
@@ -243,72 +239,84 @@ def main():
     # 4. LOGISTIC REGRESSION COEFFICIENTS
     # --------------------------------------------------
 
+
     print("\n========== MODEL COEFFICIENTS ==========\n")
 
     feature_names = preprocessor.get_feature_names_out()
-    coefficients = classifier.coef_[0]
 
-    if len(feature_names) != len(coefficients):
-        raise ValueError(
-            "Feature-name and coefficient dimensions do not match."
-        )
+    if hasattr(classifier, "coef_"):
 
-    coefficient_df = pd.DataFrame({
-        "encoded_feature": feature_names,
-        "coefficient": coefficients,
-        "odds_ratio": np.exp(
-            np.clip(coefficients, -50, 50)
-        ),
-    })
+        coefficients = classifier.coef_[0]
 
-    coefficient_df["direction"] = np.where(
-        coefficient_df["coefficient"] > 0,
-        "Positive",
-        "Negative",
-    )
-
-    coefficient_df["absolute_coefficient"] = (
-        coefficient_df["coefficient"].abs()
-    )
-
-    coefficient_df = coefficient_df.sort_values(
-        "absolute_coefficient",
-        ascending=False,
-    ).reset_index(drop=True)
-
-    # Ensure no excluded profile feature appears in coefficients.
-    for excluded_feature in EXCLUDED_PROFILE_FEATURES:
-        if any(
-            name == excluded_feature
-            or name.startswith(excluded_feature + "_")
-            for name in coefficient_df["encoded_feature"]
-        ):
+        if len(feature_names) != len(coefficients):
             raise ValueError(
-                f"Excluded feature found in coefficients: {excluded_feature}"
+                "Feature-name and coefficient dimensions do not match."
             )
 
-    coefficient_path = (
-        REPORT_DIR / "logistic_regression_coefficients.csv"
-    )
+        coefficient_df = pd.DataFrame({
+            "encoded_feature": feature_names,
+            "coefficient": coefficients,
+            "odds_ratio": np.exp(
+                np.clip(coefficients, -50, 50)
+            ),
+        })
 
-    coefficient_df.to_csv(
-        coefficient_path,
-        index=False,
-    )
+        coefficient_df["direction"] = np.where(
+            coefficient_df["coefficient"] > 0,
+            "Positive",
+            "Negative",
+        )
 
-    print("Encoded coefficient count:", len(coefficient_df))
-    print("\nTop 15 encoded coefficients:")
+        coefficient_df["absolute_coefficient"] = (
+            coefficient_df["coefficient"].abs()
+        )
 
-    print(
-        coefficient_df[
-            [
-                "encoded_feature",
-                "coefficient",
-                "odds_ratio",
-                "direction",
-            ]
-        ].head(15).to_string(index=False)
-    )
+        coefficient_df = coefficient_df.sort_values(
+            "absolute_coefficient",
+            ascending=False,
+        ).reset_index(drop=True)
+
+        for excluded_feature in EXCLUDED_PROFILE_FEATURES:
+            if any(
+                name == excluded_feature
+                or name.startswith(excluded_feature + "_")
+                for name in coefficient_df["encoded_feature"]
+            ):
+                raise ValueError(
+                    f"Excluded feature found in coefficients: {excluded_feature}"
+                )
+
+        coefficient_path = (
+            REPORT_DIR / "logistic_regression_coefficients.csv"
+        )
+
+        coefficient_df.to_csv(
+            coefficient_path,
+            index=False,
+        )
+
+        print("Encoded coefficient count:", len(coefficient_df))
+        print("\nTop 15 encoded coefficients:")
+
+        print(
+            coefficient_df[
+                [
+                    "encoded_feature",
+                    "coefficient",
+                    "odds_ratio",
+                    "direction",
+                ]
+            ].head(15).to_string(index=False)
+        )
+
+    else:
+        coefficient_df = None
+        coefficient_path = None
+
+        print(
+            "Coefficient analysis skipped: "
+            "selected model does not expose linear coefficients."
+        )
 
     # --------------------------------------------------
     # 5. PERMUTATION FEATURE IMPORTANCE
@@ -333,7 +341,7 @@ def main():
     if len(result.importances_mean) != len(EXPECTED_FEATURES):
         raise ValueError(
             "Permutation importance count does not match "
-            "the 20 original model features."
+            "the 18 original model features."
         )
 
     importance_df = pd.DataFrame({
@@ -353,7 +361,7 @@ def main():
 
     if set(importance_df["feature"]) & set(EXCLUDED_PROFILE_FEATURES):
         raise ValueError(
-            "Excluded diploma fields found in permutation importance."
+            "Excluded profile fields found in permutation importance."
         )
 
     importance_path = (
@@ -416,15 +424,22 @@ def main():
         "categorical_feature_count": len(CATEGORICAL_FEATURES),
         "excluded_profile_features": EXCLUDED_PROFILE_FEATURES,
         "model_features": EXPECTED_FEATURES,
-        "coefficient_feature_count": len(feature_names),
+        # "coefficient_feature_count": len(feature_names),
         "permutation_feature_count": len(importance_df),
         "interpretation_warning": (
             "Coefficients and permutation importance describe "
             "model associations, not causal effects. Labels are synthetic. "
             "Encoded categorical coefficients are category-specific. "
-            "Diploma fields are excluded from the predictive model."
+            "Graduation Year, Department, Diploma Percentage and Has Diploma "
+            "are excluded from the predictive model."
         ),
-        "coefficient_report": str(coefficient_path),
+        # "coefficient_report": str(coefficient_path),
+        "coefficient_feature_count": (
+            len(coefficient_df) if coefficient_df is not None else None
+        ),
+        "coefficient_report": (
+            str(coefficient_path) if coefficient_path is not None else None
+        ),
         "permutation_report": str(importance_path),
     }
 

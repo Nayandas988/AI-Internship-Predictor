@@ -7,6 +7,8 @@ import pandas as pd
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
+from ml.preprocessing import EXPECTED_FEATURES
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = PROJECT_ROOT / "backend"
 
@@ -31,10 +33,17 @@ def test_prediction_is_persisted_in_postgresql():
     df = pd.read_csv(DATA_PATH, keep_default_na=False)
 
     student_data = json.loads(
-        df.iloc[0].drop(labels=[TARGET]).to_json()
+        df.loc[0, EXPECTED_FEATURES].to_json()
     )
 
-    assert len(student_data) == 22
+    assert len(student_data) == 18
+    assert list(student_data.keys()) == EXPECTED_FEATURES
+
+    # student_data = json.loads(
+    #     df.iloc[0].drop(labels=[TARGET]).to_json()
+    # )
+
+    # assert len(student_data) == 22
 
     student_id = None
     prediction_id = None
@@ -108,9 +117,17 @@ def test_prediction_is_persisted_in_postgresql():
             assert saved_prediction is not None
 
             # Verify student profile fields were mapped correctly.
-            assert saved_student.graduation_year == student_data[
-                "Graduation Year"
-            ]
+
+            # assert saved_student.graduation_year == student_data[
+            #     "Graduation Year"
+            # ]
+
+            # Legacy fields are retained in the database but are not
+            # submitted through the current 18-feature API.
+            assert saved_student.graduation_year is None
+            assert saved_student.department is None
+            assert saved_student.diploma_percentage is None
+            assert saved_student.has_diploma is None
 
             assert saved_student.cgpa == student_data["CGPA"]
 

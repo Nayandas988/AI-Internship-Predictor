@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from ml.preprocessing import EXPECTED_FEATURES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = (
@@ -16,6 +17,23 @@ TARGET = "Internship_Success"
 PREDICTION_URL = "/api/v1/predict"
 
 
+# @pytest.fixture
+# def valid_student():
+#     """Load one valid student record from the frozen v9 dataset."""
+
+#     df = pd.read_csv(
+#         DATA_PATH,
+#         keep_default_na=False,
+#     )
+
+#     student = json.loads(
+#         df.iloc[0].drop(labels=[TARGET]).to_json()
+#     )
+
+#     assert len(student) == 22
+
+#     return student
+
 @pytest.fixture
 def valid_student():
     """Load one valid student record from the frozen v9 dataset."""
@@ -26,13 +44,13 @@ def valid_student():
     )
 
     student = json.loads(
-        df.iloc[0].drop(labels=[TARGET]).to_json()
+        df.loc[0, EXPECTED_FEATURES].to_json()
     )
 
-    assert len(student) == 22
+    assert len(student) == 18
+    assert list(student.keys()) == EXPECTED_FEATURES
 
     return student
-
 
 def register_and_login(client, email):
     """Create a test account and return its JWT access token."""

@@ -5,7 +5,12 @@ import joblib
 import numpy as np
 import pandas as pd
 import pytest
-import shap
+# import shap
+from ml.prediction_service import (
+    EXPECTED_FEATURES,
+    THRESHOLD,
+    predict_student,
+)
 
 from scipy.special import expit
 from sklearn.model_selection import train_test_split
@@ -35,6 +40,7 @@ RANDOM_STATE = 42
 # SHARED TEST FIXTURES
 # --------------------------------------------------
 
+
 @pytest.fixture(scope="module")
 def project_data():
 
@@ -43,7 +49,12 @@ def project_data():
 
     df = pd.read_csv(DATA_PATH, keep_default_na=False)
 
-    X = df.drop(columns=[TARGET])
+    # Preserve all 22 original predictors for dataset-schema validation.
+    X_all = df.drop(columns=[TARGET])
+
+    # Use only the 18 approved features for model operations.
+    X = df.loc[:, EXPECTED_FEATURES]
+
     y = df[TARGET].astype(int)
 
     X_train, X_test, y_train, y_test = train_test_split(
@@ -51,21 +62,23 @@ def project_data():
         y,
         test_size=0.20,
         random_state=RANDOM_STATE,
-        stratify=y
+        stratify=y,
     )
 
     model = joblib.load(MODEL_PATH)
 
     return {
         "df": df,
+        "X_all": X_all,
         "X": X,
         "y": y,
         "X_train": X_train,
         "X_test": X_test,
         "y_train": y_train,
         "y_test": y_test,
-        "model": model
+        "model": model,
     }
+
 
 
 # --------------------------------------------------
@@ -75,7 +88,7 @@ def project_data():
 def test_dataset_schema_and_target(project_data):
 
     df = project_data["df"]
-    X = project_data["X"]
+    X = project_data["X_all"]
     y = project_data["y"]
 
     assert len(df) == 74999
@@ -109,7 +122,7 @@ def test_model_artifact_structure(project_data):
     assert hasattr(preprocessor, "transform")
     assert hasattr(classifier, "predict_proba")
 
-    assert len(preprocessor.get_feature_names_out()) == 63
+    assert len(preprocessor.get_feature_names_out()) == 55
 
 
 # --------------------------------------------------
@@ -127,7 +140,7 @@ def test_preprocessing_output_is_finite(project_data):
         model.named_steps["preprocessor"].transform(sample)
     )
 
-    assert transformed.shape == (128, 63)
+    assert transformed.shape == (128, 55)
 
     if hasattr(transformed, "toarray"):
         values = transformed.data
@@ -178,7 +191,8 @@ def test_prediction_class_matches_probability(project_data):
     probabilities = model.predict_proba(sample)[:, 1]
     predictions = model.predict(sample)
 
-    expected_predictions = (probabilities >= 0.50).astype(int)
+    # expected_predictions = (probabilities >= 0.50).astype(int)
+    expected_predictions = (probabilities >= THRESHOLD).astype(int)
 
     np.testing.assert_array_equal(
         predictions,
@@ -190,6 +204,7 @@ def test_prediction_class_matches_probability(project_data):
 # TEST 6: UNKNOWN CATEGORICAL VALUES
 # --------------------------------------------------
 
+
 def test_unknown_categories_are_handled(project_data):
 
     model = project_data["model"]
@@ -197,8 +212,7 @@ def test_unknown_categories_are_handled(project_data):
 
     sample = X_test.iloc[[0]].copy()
 
-    # These values do not exist in the training dataset.
-    sample.loc[:, "Department"] = "Unseen_Test_Department"
+    # This is an unseen category in a current model input field.
     sample.loc[:, "Primary Target Roles"] = "Unseen_Test_Role"
 
     probabilities = model.predict_proba(sample)
@@ -247,48 +261,50 @@ def test_probability_matches_decision_score(project_data):
 
 def test_shap_additive_reconstruction(project_data):
 
-    model = project_data["model"]
-
-    X_train = project_data["X_train"]
     X_test = project_data["X_test"]
 
-    preprocessor = model.named_steps["preprocessor"]
-    classifier = model.named_steps["classifier"]
+    # Explain one held-out student using the production prediction service.
+    sample_raw = X_test.iloc[0].to_dict()
 
-    # Small deterministic background sample.
-    background_raw = X_train.iloc[:256]
-
-    background = preprocessor.transform(background_raw)
-
-    # Explain three held-out students.
-    sample_raw = X_test.iloc[:3]
-
-    sample = preprocessor.transform(sample_raw)
-
-    explainer = shap.LinearExplainer(
-        classifier,
-        background
+    result = predict_student(
+        sample_raw,
+        include_explanation=True,
     )
 
-    shap_result = explainer(sample)
+    explanation = result["explanation"]
 
-    shap_values = np.asarray(shap_result.values)
+    assert explanation is not None
+    assert explanation["method"] == "Permutation SHAP"
+    assert explanation["output_space"] == "probability"
 
-    base_values = np.asarray(
-        shap_result.base_values
-    ).reshape(-1)
+    assert len(
+        explanation["all_feature_contributions"]
+    ) == 18
 
-    decision_scores = classifier.decision_function(sample)
+    assert explanation["reconstruction_error"] < 1e-3
 
-    reconstructed_scores = (
-        base_values + shap_values.sum(axis=1)
+    contributions = explanation["all_feature_contributions"]
+
+    assert len(contributions) == 18
+
+    contribution_values = np.array(
+        [item["contribution"] for item in contributions],
+        dtype=float,
     )
 
-    assert shap_values.shape == (3, 63)
-    assert base_values.shape == (3,)
+    assert np.isfinite(contribution_values).all()
 
-    np.testing.assert_allclose(
-        reconstructed_scores,
-        decision_scores,
-        atol=1e-5
+    reconstructed_probability = (
+        explanation["base_value_probability"]
+        + contribution_values.sum()
+    )
+
+    assert reconstructed_probability == pytest.approx(
+        result["internship_success_probability"],
+        abs=1e-3,
+    )
+
+    assert explanation["reconstructed_probability"] == pytest.approx(
+        result["internship_success_probability"],
+        abs=1e-3,
     )

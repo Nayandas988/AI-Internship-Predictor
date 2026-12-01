@@ -1,12 +1,14 @@
-
 """
 Model training and comparison for the
 AI-Based Internship Success Predictor.
 
 The dataset contains 22 predictor columns.
-Only 20 approved features are used for ML.
-Diploma fields remain in the dataset and student
-profile but are excluded from model training.
+Only 18 approved features are used for ML.
+
+Four profile fields are retained in the dataset
+but excluded from model training:
+Graduation Year, Department,
+Diploma Percentage, and Has Diploma.
 """
 
 from pathlib import Path
@@ -72,6 +74,8 @@ CV_FOLDS = 3
 # These fields remain in the dataset and student profile.
 # They must never enter the predictive model.
 EXCLUDED_PROFILE_FEATURES = [
+    "Graduation Year",
+    "Department",
     "Diploma Percentage",
     "Has Diploma",
 ]
@@ -125,7 +129,7 @@ def create_pipeline(model, needs_dense=False):
 def validate_feature_schema(df):
     """
     Validate the complete dataset schema and select
-    only the approved 20 predictive features.
+    only the approved 18 predictive features.
     """
 
     if df.columns.duplicated().any():
@@ -143,9 +147,9 @@ def validate_feature_schema(df):
             "NUMERIC_FEATURES + CATEGORICAL_FEATURES."
         )
 
-    if len(EXPECTED_FEATURES) != 20:
+    if len(EXPECTED_FEATURES) != 18:
         raise ValueError(
-            f"Expected exactly 20 model features, "
+            f"Expected exactly 18 model features, "
             f"found {len(EXPECTED_FEATURES)}."
         )
 
@@ -623,7 +627,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--check-features",
         action="store_true",
-        help="Validate the 20-feature schema without training.",
+        help="Validate the 18-feature schema without training.",
     )
 
     args = parser.parse_args()

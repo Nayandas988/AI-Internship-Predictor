@@ -1,5 +1,4 @@
 
-# from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -28,15 +27,13 @@ router = APIRouter()
 # SHARED HELPERS
 # --------------------------------------------------
 
-FIELD_MAPPING = {
-    "graduation_year": "graduation_year",
-    "department": "department",
+
+# Maps the 18 new API input fields to database columns.
+PROFILE_FIELD_MAPPING = {
     "primary_target_roles": "primary_target_roles",
     "cgpa": "cgpa",
     "tenth_percentage": "tenth_percentage",
     "twelfth_percentage": "twelfth_percentage",
-    "diploma_percentage": "diploma_percentage",
-    "has_diploma": "has_diploma",
     "active_backlogs": "active_backlogs",
     "core_cs_fundamentals": "core_cs_fundamentals_knowledge",
     "contest_rating": "highest_contest_rating",
@@ -53,6 +50,16 @@ FIELD_MAPPING = {
     "position_of_responsibility": "position_of_responsibility",
 }
 
+# Includes all database fields for historical profile responses.
+RESPONSE_FIELD_MAPPING = {
+    "graduation_year": "graduation_year",
+    "department": "department",
+    **PROFILE_FIELD_MAPPING,
+    "diploma_percentage": "diploma_percentage",
+    "has_diploma": "has_diploma",
+}
+
+
 
 def serialize_student(student: Student) -> dict:
     """Convert a Student database record into the API response format."""
@@ -61,7 +68,7 @@ def serialize_student(student: Student) -> dict:
         "id": student.id,
         **{
             field: getattr(student, field)
-            for field in FIELD_MAPPING.values()
+            for field in RESPONSE_FIELD_MAPPING.values()
         },
         "created_at": student.created_at,
     }
@@ -111,7 +118,7 @@ def validate_profile(profile: StudentProfile) -> dict:
 def apply_profile(student: Student, profile_data: dict) -> None:
     """Map validated API fields to SQLAlchemy model attributes."""
 
-    for api_field, db_field in FIELD_MAPPING.items():
+    for api_field, db_field in PROFILE_FIELD_MAPPING.items():
         setattr(student, db_field, profile_data[api_field])
 
 

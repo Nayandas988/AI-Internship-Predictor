@@ -10,18 +10,41 @@ def test_both_models_are_registered():
     assert "predictions" in Base.metadata.tables
 
 
-def test_student_has_all_22_predictors():
+def test_student_has_18_active_and_4_legacy_profile_columns():
     columns = inspect(Student).columns
 
-    # excluded = {"id", "created_at"}
     excluded = {"id", "user_id", "created_at"}
-    predictor_columns = {
+
+    profile_columns = {
         column.key
         for column in columns
         if column.key not in excluded
     }
 
-    assert len(predictor_columns) == 22
+    legacy_columns = {
+        "graduation_year",
+        "department",
+        "diploma_percentage",
+        "has_diploma",
+    }
+
+    assert len(profile_columns) == 22
+    assert legacy_columns.issubset(profile_columns)
+    assert len(profile_columns - legacy_columns) == 18
+    
+
+# def test_student_has_all_22_predictors():
+#     columns = inspect(Student).columns
+
+#     # excluded = {"id", "created_at"}
+#     excluded = {"id", "user_id", "created_at"}
+#     predictor_columns = {
+#         column.key
+#         for column in columns
+#         if column.key not in excluded
+#     }
+
+#     assert len(predictor_columns) == 22
 
 
 def test_prediction_has_student_foreign_key():

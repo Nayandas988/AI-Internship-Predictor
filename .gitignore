@@ -75,3 +75,7 @@ backups/
 # ==========================================
 .DS_Store
 Thumbs.db
+
+# Legacy model backups
+ml/artifacts/*_20_features_backup.joblib
+ml/reports/backup_20_features/

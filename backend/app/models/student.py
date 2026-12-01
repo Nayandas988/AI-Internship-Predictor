@@ -37,18 +37,18 @@ class Student(Base):
             "twelfth_percentage >= 34.79 AND twelfth_percentage <= 100.0",
             name="ck_students_twelfth_percentage_range",
         ),
-        CheckConstraint(
-            "diploma_percentage >= 0.0 AND diploma_percentage <= 100.0",
-            name="ck_students_diploma_percentage_range",
-        ),
-        CheckConstraint(
-            "has_diploma IN (0, 1)",
-            name="ck_students_has_diploma",
-        ),
-        CheckConstraint(
-            "graduation_year BETWEEN 2021 AND 2027",
-            name="ck_students_graduation_year_range",
-        ),
+        # CheckConstraint(
+        #     "diploma_percentage >= 0.0 AND diploma_percentage <= 100.0",
+        #     name="ck_students_diploma_percentage_range",
+        # ),
+        # CheckConstraint(
+        #     "has_diploma IN (0, 1)",
+        #     name="ck_students_has_diploma",
+        # ),
+        # CheckConstraint(
+        #     "graduation_year BETWEEN 2021 AND 2027",
+        #     name="ck_students_graduation_year_range",
+        # ),
         CheckConstraint(
             "core_cs_fundamentals_knowledge BETWEEN 2 AND 5",
             name="ck_students_core_cs_range",
@@ -61,15 +61,15 @@ class Student(Base):
             "aptitude_preparedness BETWEEN 1 AND 5",
             name="ck_students_aptitude_range",
         ),
-        CheckConstraint(
-            "(has_diploma = 0 AND diploma_percentage = 0.0) OR "
-            "(has_diploma = 1 AND diploma_percentage > 0.0)",
-            name="ck_students_diploma_consistency",
-        ),
-        CheckConstraint(
-            "length(trim(department)) > 0",
-            name="ck_students_department_not_empty",
-        ),
+        # CheckConstraint(
+        #     "(has_diploma = 0 AND diploma_percentage = 0.0) OR "
+        #     "(has_diploma = 1 AND diploma_percentage > 0.0)",
+        #     name="ck_students_diploma_consistency",
+        # ),
+        # CheckConstraint(
+        #     "length(trim(department)) > 0",
+        #     name="ck_students_department_not_empty",
+        # ),
         CheckConstraint(
             "length(trim(primary_target_roles)) > 0",
             name="ck_students_target_roles_not_empty",
@@ -142,16 +142,29 @@ class Student(Base):
     )
 
     # Academic information
-    graduation_year: Mapped[int] = mapped_column(Integer, nullable=False)
-    department: Mapped[str] = mapped_column(String(100), nullable=False)
+
+    graduation_year: Mapped[int | None] = mapped_column(
+        Integer, nullable=True
+    )
+
+    department: Mapped[str | None] = mapped_column(
+        String(100), nullable=True
+    )
+
     primary_target_roles: Mapped[str] = mapped_column(
         String(255), nullable=False
     )
     cgpa: Mapped[float] = mapped_column(Float, nullable=False)
     tenth_percentage: Mapped[float] = mapped_column(Float, nullable=False)
     twelfth_percentage: Mapped[float] = mapped_column(Float, nullable=False)
-    diploma_percentage: Mapped[float] = mapped_column(Float, nullable=False)
-    has_diploma: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    diploma_percentage: Mapped[float | None] = mapped_column(
+        Float, nullable=True
+    )
+
+    has_diploma: Mapped[int | None] = mapped_column(
+        Integer, nullable=True
+    )
 
     # Technical skills
     active_backlogs: Mapped[str] = mapped_column(String(50), nullable=False)

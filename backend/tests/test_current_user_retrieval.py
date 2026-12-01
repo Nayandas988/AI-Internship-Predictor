@@ -11,6 +11,8 @@ from app.database.connection import SessionLocal
 from app.main import app
 from app.models import Student, User
 
+from ml.preprocessing import EXPECTED_FEATURES
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,7 +21,7 @@ DATA_PATH = (
     / "ml/data/raw/internship_success_dataset_v9_corrected.csv"
 )
 
-TARGET = "Internship_Success"
+# TARGET = "Internship_Success"
 
 
 def test_current_user_student_endpoints():
@@ -27,9 +29,16 @@ def test_current_user_student_endpoints():
 
     df = pd.read_csv(DATA_PATH, keep_default_na=False)
 
+    # student_data = json.loads(
+    #     df.iloc[0].drop(labels=[TARGET]).to_json()
+    # )
+
     student_data = json.loads(
-        df.iloc[0].drop(labels=[TARGET]).to_json()
+    df.loc[0, EXPECTED_FEATURES].to_json()
     )
+
+    assert len(student_data) == 18
+    assert list(student_data.keys()) == EXPECTED_FEATURES
 
     first_email = f"current-user-a-{uuid4().hex}@example.com"
     second_email = f"current-user-b-{uuid4().hex}@example.com"

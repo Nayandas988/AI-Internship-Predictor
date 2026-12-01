@@ -2,13 +2,15 @@
 export const profileSections = [
     {
         title: "Academic Information",
-        description: "Your educational background and academic performance.",
+        description: "Enter your educational details and academic results.",
         fields: [
             {
                 key: "primary_target_roles",
                 apiKey: "Primary Target Roles",
                 label: "Primary Target Roles",
                 type: "select",
+                placeholder: "Select your target role",
+                help: "Choose the job role you are mainly preparing for.",
                 options: [
                     "Software Development (SDE)",
                     "Core Engineering / Electronics",
@@ -17,56 +19,67 @@ export const profileSections = [
                     "Full-Stack / Web / App Dev",
                     "Cloud / DevOps / CyberSecurity",
                 ],
-                placeholder: "e.g. Software Developer, Data Analyst",
             },
             {
                 key: "cgpa",
                 apiKey: "CGPA",
                 label: "CGPA",
                 type: "number",
+                placeholder: "e.g. 8.25",
                 min: 5,
                 max: 10,
                 step: 0.01,
+                decimalPlaces: 2,
+                help: "Enter your CGPA. Accepted range: 5.0–10.0.",
             },
             {
                 key: "tenth_percentage",
                 apiKey: "10th Percentage",
                 label: "10th Percentage",
                 type: "number",
+                placeholder: "e.g. 85.50",
                 min: 40,
                 max: 100,
                 step: 0.01,
+                decimalPlaces: 2,
+                help: "Enter your Class 10 percentage. Range: 40–100%.",
             },
             {
                 key: "twelfth_percentage",
                 apiKey: "12th Percentage",
                 label: "12th Percentage",
                 type: "number",
+                placeholder: "e.g. 78.25",
                 min: 34.79,
                 max: 100,
                 step: 0.01,
+                decimalPlaces: 2,
+                help: "Enter your Class 12 percentage. Range: 34.79–100%.",
             },
         ],
     },
     {
         title: "Technical Skills",
-        description: "Your technical knowledge, projects and development activity.",
+        description: "Enter your technical knowledge, projects and development experience.",
         fields: [
             {
                 key: "core_cs_fundamentals",
                 apiKey: "Core CS Fundamentals Knowledge (DBMS, OS, CN, OOPs)",
                 label: "Core CS Fundamentals",
                 type: "number",
+                placeholder: "Enter a rating (2–5)",
                 min: 2,
                 max: 5,
                 step: 1,
-                help: "Rate your knowledge from 2 to 5.",
+                help: "Rate your knowledge of DBMS, OS, CN and OOP. Whole numbers only (2–5).",
             },
             {
                 key: "contest_rating",
                 apiKey: "Highest Contest Rating / Competitive Programming Level",
                 label: "Contest Rating / Competitive Programming Level",
                 type: "select",
+                placeholder: "Select your experience level",
+                help: "Choose your highest competitive programming level.",
                 options: [
                     "Beginner / Below 1400",
                     "Intermediate / 1400-1600",
@@ -79,6 +92,8 @@ export const profileSections = [
                 apiKey: "GitHub Activity & Version Control Usage",
                 label: "GitHub Activity",
                 type: "select",
+                placeholder: "Select your GitHub activity",
+                help: "Choose the option that best describes your GitHub usage.",
                 options: [
                     "1 = No GitHub / Empty",
                     "2 = Uploaded college assignments only",
@@ -91,6 +106,8 @@ export const profileSections = [
                 apiKey: "Number of Completed Technical Projects on Resume",
                 label: "Completed Technical Projects",
                 type: "select",
+                placeholder: "Select number of projects",
+                help: "Count completed technical projects included on your resume.",
                 options: ["0", "1", "2", "3", "4+"],
             },
             {
@@ -98,6 +115,8 @@ export const profileSections = [
                 apiKey: "Highest Complexity Level of Your Best Project",
                 label: "Project Complexity",
                 type: "select",
+                placeholder: "Select your best project level",
+                help: "Choose the complexity level of your best completed project.",
                 options: [
                     "No completed project",
                     "Level 1: Basic CRUD / Static Website / Toy Dataset Notebook",
@@ -111,19 +130,23 @@ export const profileSections = [
                 apiKey: "Number of Relevant Technical Certifications Completed",
                 label: "Relevant Certifications",
                 type: "select",
+                placeholder: "Select number of certifications",
+                help: "Count your completed relevant technical certifications.",
                 options: ["0", "1", "2", "3+"],
             },
         ],
     },
     {
         title: "Practical Experience",
-        description: "Your participation, experience and interview preparation.",
+        description: "Enter your practical experience and interview preparation details.",
         fields: [
             {
                 key: "active_backlogs",
                 apiKey: "Active Backlogs",
                 label: "Active Backlogs",
                 type: "select",
+                placeholder: "Select active backlogs",
+                help: "Enter the number of backlogs you currently have.",
                 options: ["0", "1", "2", "3 or more"],
             },
             {
@@ -131,6 +154,8 @@ export const profileSections = [
                 apiKey: "Number of Hackathons or Coding Competitions Participated In",
                 label: "Hackathons / Coding Competitions Participated",
                 type: "select",
+                placeholder: "Select participation count",
+                help: "Count the hackathons and coding competitions you participated in.",
                 options: ["0", "1-2", "3-5", "6+"],
             },
             {
@@ -138,6 +163,8 @@ export const profileSections = [
                 apiKey: "Hackathon / Technical Competition Wins or Finalist Finishes",
                 label: "Hackathon Wins / Finalist Finishes",
                 type: "select",
+                placeholder: "Select achievement count",
+                help: "Count your competition wins and finalist finishes.",
                 options: ["0", "1", "2 or more"],
             },
             {
@@ -145,6 +172,8 @@ export const profileSections = [
                 apiKey: "Prior Mini-Internship / Industrial Training / Research Internship",
                 label: "Prior Internship / Industrial Training",
                 type: "select",
+                placeholder: "Select your prior experience",
+                help: "Choose the option that describes your previous internship experience.",
                 options: [
                     "Unpaid / Training-based internship",
                     "Paid technical internship",
@@ -156,6 +185,8 @@ export const profileSections = [
                 apiKey: "Number of Mock Interviews Taken",
                 label: "Mock Interviews Taken",
                 type: "select",
+                placeholder: "Select number of mock interviews",
+                help: "Count the mock interviews you have completed.",
                 options: ["0", "1-2", "3-5", "6+"],
             },
             {
@@ -163,6 +194,8 @@ export const profileSections = [
                 apiKey: "Position of Responsibility",
                 label: "Position of Responsibility",
                 type: "select",
+                placeholder: "Select your position",
+                help: "Choose your highest position of responsibility.",
                 options: [
                     "Core Coordinator / Team Lead",
                     "Member only",
@@ -173,25 +206,29 @@ export const profileSections = [
     },
     {
         title: "Communication & Aptitude",
-        description: "Your communication confidence and aptitude preparation.",
+        description: "Enter your communication and aptitude preparation ratings.",
         fields: [
             {
                 key: "english_communication",
                 apiKey: "English Communication & Technical Explanation Confidence",
                 label: "English Communication Confidence",
                 type: "number",
+                placeholder: "Enter a rating (1–5)",
                 min: 1,
                 max: 5,
                 step: 1,
+                help: "Rate your English communication confidence. Whole numbers only (1–5).",
             },
             {
                 key: "aptitude_preparedness",
                 apiKey: "Quantitative Aptitude & Logical Reasoning Preparedness",
                 label: "Quantitative Aptitude & Logical Reasoning",
                 type: "number",
+                placeholder: "Enter a rating (1–5)",
                 min: 1,
                 max: 5,
                 step: 1,
+                help: "Rate your aptitude preparation. Whole numbers only (1–5).",
             },
         ],
     },
@@ -255,31 +292,11 @@ export function formToApiPayload(form) {
     return payload;
 }
 
-
 // export const profileSections = [
 //     {
 //         title: "Academic Information",
 //         description: "Your educational background and academic performance.",
 //         fields: [
-//             {
-//                 key: "graduation_year",
-//                 apiKey: "Graduation Year",
-//                 label: "Graduation Year",
-//                 type: "number",
-//                 min: 2021,
-//                 max: 2027,
-//                 step: 1,
-//             },
-//             {
-//                 key: "department",
-//                 apiKey: "Department",
-//                 label: "Department",
-//                 type: "select",
-//                 options: [
-//                     "ME", "ECE", "Civil", "CSE", "IT", "EE", "CSE-AIML/DS",
-//                 ],
-//                 placeholder: "e.g. Information Technology",
-//             },
 //             {
 //                 key: "primary_target_roles",
 //                 apiKey: "Primary Target Roles",
@@ -319,26 +336,6 @@ export function formToApiPayload(form) {
 //                 label: "12th Percentage",
 //                 type: "number",
 //                 min: 34.79,
-//                 max: 100,
-//                 step: 0.01,
-//             },
-//             {
-//                 key: "has_diploma",
-//                 apiKey: "Has Diploma",
-//                 label: "Have you completed a diploma?",
-//                 valueType: "number",
-//                 type: "select",
-//                 options: [
-//                     { label: "No", value: 0 },
-//                     { label: "Yes", value: 1 },
-//                 ],
-//             },
-//             {
-//                 key: "diploma_percentage",
-//                 apiKey: "Diploma Percentage",
-//                 label: "Diploma Percentage",
-//                 type: "number",
-//                 min: 0,
 //                 max: 100,
 //                 step: 0.01,
 //             },
@@ -495,14 +492,10 @@ export function formToApiPayload(form) {
 
 // // Map database response fields to the form's internal field names.
 // export const responseFieldMap = {
-//     graduation_year: "graduation_year",
-//     department: "department",
 //     primary_target_roles: "primary_target_roles",
 //     cgpa: "cgpa",
 //     tenth_percentage: "tenth_percentage",
 //     twelfth_percentage: "twelfth_percentage",
-//     diploma_percentage: "diploma_percentage",
-//     has_diploma: "has_diploma",
 //     active_backlogs: "active_backlogs",
 //     core_cs_fundamentals: "core_cs_fundamentals_knowledge",
 //     contest_rating: "highest_contest_rating",
@@ -531,7 +524,6 @@ export function formToApiPayload(form) {
 //         ])
 //     );
 // }
-
 
 // export function formToApiPayload(form) {
 //     const payload = {};

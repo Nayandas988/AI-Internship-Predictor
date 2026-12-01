@@ -119,14 +119,10 @@ const PROFILE_GROUPS = [
     {
         title: "Academic Background",
         fields: [
-            ["graduation_year", "Graduation year"],
-            ["department", "Department"],
             ["primary_target_roles", "Primary target role"],
             ["cgpa", "CGPA"],
             ["tenth_percentage", "Class 10 percentage"],
             ["twelfth_percentage", "Class 12 percentage"],
-            ["diploma_percentage", "Diploma percentage"],
-            ["has_diploma", "Has diploma"],
         ],
     },
     {
@@ -159,6 +155,7 @@ const PROFILE_GROUPS = [
         ],
     },
 ];
+
 
 function formatProfileValue(key, value) {
     if (value === null || value === undefined || value === "") {
@@ -212,7 +209,7 @@ function SubmittedProfile({ profile, predictedLabel, isSuccess }) {
                     <span aria-hidden="true">▤</span>
                     Submitted Student Profile
                     <span className="rounded-full bg-slate-700 px-2 py-0.5 text-xs text-slate-300">
-                        22 fields
+                        {Object.keys(profile || {}).length} fields
                     </span>
                     <span aria-hidden="true" className="text-slate-400">
                         {isOpen ? "⌃" : "⌄"}

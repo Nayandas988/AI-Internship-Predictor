@@ -6,12 +6,12 @@ import ProfileForm from "../features/profile/ProfileForm";
 import { profileSections, emptyProfile } from "../features/profile/profileConfig";
 import { apiRequest, ApiError } from "../lib/api";
 
-const MIN_LOADING_DURATION = 1500;
+// const MIN_LOADING_DURATION = 1500;
 const GUEST_PROFILE_KEY = "guest_prediction_profile";
 
-function wait(milliseconds) {
-    return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
+// function wait(milliseconds) {
+//     return new Promise((resolve) => setTimeout(resolve, milliseconds));
+// }
 
 function getSavedProfile() {
     try {
@@ -68,15 +68,15 @@ function GuestPrediction() {
                 },
             });
 
-            const elapsedTime = Date.now() - startTime;
-            const remainingTime = Math.max(
-                0,
-                MIN_LOADING_DURATION - elapsedTime
-            );
+            // const elapsedTime = Date.now() - startTime;
+            // const remainingTime = Math.max(
+            //     0,
+            //     MIN_LOADING_DURATION - elapsedTime
+            // );
 
-            if (remainingTime > 0) {
-                await wait(remainingTime);
-            }
+            // if (remainingTime > 0) {
+            //     await wait(remainingTime);
+            // }
 
             const reportProfile = Object.fromEntries(
                 profileSections.flatMap((section) =>
@@ -94,15 +94,15 @@ function GuestPrediction() {
                 },
             });
         } catch (err) {
-            const elapsedTime = Date.now() - startTime;
-            const remainingTime = Math.max(
-                0,
-                MIN_LOADING_DURATION - elapsedTime
-            );
+            // const elapsedTime = Date.now() - startTime;
+            // const remainingTime = Math.max(
+            //     0,
+            //     MIN_LOADING_DURATION - elapsedTime
+            // );
 
-            if (remainingTime > 0) {
-                await wait(remainingTime);
-            }
+            // if (remainingTime > 0) {
+            //     await wait(remainingTime);
+            // }
 
             if (err instanceof ApiError) {
                 if (err.status === 429) {

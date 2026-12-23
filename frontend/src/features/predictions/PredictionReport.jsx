@@ -412,7 +412,7 @@ function TechnicalExplanation({ explanation }) {
                     percentages, marks, or causal effects.
                 </p>
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {/* <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <div className="rounded-lg bg-slate-950/70 p-3">
                         <p className="text-xs text-slate-500">SHAP method</p>
                         <p className="mt-1 text-sm text-slate-200">
@@ -465,7 +465,7 @@ function TechnicalExplanation({ explanation }) {
                                 : "Not available"}
                         </p>
                     </div>
-                </div>
+                </div> */}
 
                 <div className="mt-5">
                     <h4 className="mb-3 text-sm font-semibold text-white">
@@ -700,7 +700,7 @@ function PredictionReport() {
                     </div>
                 </section>
 
-                <section className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+                {/* <section className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
                     <h3 className="text-sm font-semibold text-amber-300">
                         Important limitation
                     </h3>
@@ -710,7 +710,7 @@ function PredictionReport() {
                         actual internship selection. Real-world validation is
                         still required.
                     </p>
-                </section>
+                </section> */}
 
                 {explanation ? (
                     <>
@@ -723,9 +723,9 @@ function PredictionReport() {
                                     The factors below show which parts of the
                                     submitted profile moved the model's estimate
                                     towards or away from internship success.
-                                    They describe patterns learned by the model;
+                                    {/* They describe patterns learned by the model;
                                     they do not prove personal strengths,
-                                    weaknesses, or real-world causes.
+                                    weaknesses, or real-world causes. */}
                                 </p>
                             </div>
 

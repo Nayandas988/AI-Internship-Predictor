@@ -127,8 +127,8 @@ function StudentProfile() {
                 token,
                 body: {
                     student: payload,
-                    // include_explanation: true,
-                    include_explanation: false,
+                    include_explanation: true,
+                    // include_explanation: false,
                 },
             });
 

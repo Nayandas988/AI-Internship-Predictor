@@ -331,7 +331,7 @@ function StudentReport({ prediction, profile }) {
                 </p>
             </header>
 
-            <div className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+            {/* <div className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
                 <h3 className="font-semibold text-white">
                     Your prediction at a glance
                 </h3>
@@ -343,7 +343,7 @@ function StudentReport({ prediction, profile }) {
                     . The factors below show which inputs moved its prediction
                     in either direction.
                 </p>
-            </div>
+            </div> */}
 
             {positiveItems.length > 0 && (
                 <div className="space-y-3">

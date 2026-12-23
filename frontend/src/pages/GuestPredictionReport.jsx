@@ -65,13 +65,13 @@ function GuestPredictionReport() {
                     </div>
                 </header>
 
-                <div className="mb-6 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
+                {/* <div className="mb-6 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
                     <p className="text-sm leading-6 text-blue-200">
                         <strong>Temporary guest report:</strong> This result
                         has not been saved to a database. It will be lost
                         when this page is refreshed or closed.
                     </p>
-                </div>
+                </div> */}
 
 
                 {/* Prediction Summary */}

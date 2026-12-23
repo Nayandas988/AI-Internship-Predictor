@@ -184,7 +184,7 @@ function TechnicalDetails({ explanation, allItems }) {
                     percentage points.
                 </p>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                {/* <div className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-lg bg-slate-900 p-4">
                         <p className="text-xs text-slate-500">Base value (log-odds)</p>
                         <p className="mt-1 font-semibold text-white">
@@ -212,7 +212,7 @@ function TechnicalDetails({ explanation, allItems }) {
                             {explanation.method || "SHAP"}
                         </p>
                     </div>
-                </div>
+                </div> */}
 
                 <div>
                     <h4 className="mb-3 font-semibold text-white">
@@ -436,7 +436,7 @@ function StudentReport({ prediction, profile }) {
                 </div>
             )}
 
-            <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+            {/* <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
                 <h3 className="text-sm font-semibold text-amber-300">
                     Important to understand
                 </h3>
@@ -447,7 +447,7 @@ function StudentReport({ prediction, profile }) {
                     outcome. The recommendations are general guidance,
                     not guaranteed ways to improve your prediction.
                 </p>
-            </div>
+            </div> */}
 
             {allItems.length > 0 && (
                 <TechnicalDetails

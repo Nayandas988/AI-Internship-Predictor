@@ -12,11 +12,11 @@ import {
     profileSections,
 } from "./profileConfig";
 
-const MIN_LOADING_DURATION = 1500;
+// const MIN_LOADING_DURATION = 1500;
 
-function wait(milliseconds) {
-    return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
+// function wait(milliseconds) {
+//     return new Promise((resolve) => setTimeout(resolve, milliseconds));
+// }
 
 function StudentProfile() {
     const { token } = useAuth();
@@ -139,15 +139,15 @@ function StudentProfile() {
             }
 
             // Maintain the same minimum loading duration as guest prediction.
-            const elapsedTime = Date.now() - startTime;
-            const remainingTime = Math.max(
-                0,
-                MIN_LOADING_DURATION - elapsedTime
-            );
+            // const elapsedTime = Date.now() - startTime;
+            // const remainingTime = Math.max(
+            //     0,
+            //     MIN_LOADING_DURATION - elapsedTime
+            // );
 
-            if (remainingTime > 0) {
-                await wait(remainingTime);
-            }
+            // if (remainingTime > 0) {
+            //     await wait(remainingTime);
+            // }
 
             // Convert API field names into StudentReport field names.
             const reportProfile = Object.fromEntries(
@@ -170,15 +170,15 @@ function StudentProfile() {
             });
 
         } catch (err) {
-            const elapsedTime = Date.now() - startTime;
-            const remainingTime = Math.max(
-                0,
-                MIN_LOADING_DURATION - elapsedTime
-            );
+            // const elapsedTime = Date.now() - startTime;
+            // const remainingTime = Math.max(
+            //     0,
+            //     MIN_LOADING_DURATION - elapsedTime
+            // );
 
-            if (remainingTime > 0) {
-                await wait(remainingTime);
-            }
+            // if (remainingTime > 0) {
+            //     await wait(remainingTime);
+            // }
 
             setError(
                 err.message || "Unable to generate your prediction."
